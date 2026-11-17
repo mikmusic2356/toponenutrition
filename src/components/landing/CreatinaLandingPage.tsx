@@ -88,21 +88,21 @@ export const CreatinaLandingPage: React.FC<CreatinaLandingPageProps> = ({
 
   const currentFlavorImage = getFlavorImage(selectedFlavor);
 
-  // Combos solicitados: La Unidad, El Dúo, x3 y x4 (con fondos transparentes PNG)
+  // Combos solicitados: La Unidad, El Dúo y Arsenal x3
   const plans = [
     {
       id: 'creatina_unidad',
       units: 1,
       name: 'La Unidad (1 Tarro)',
       subname: '360g / 60 Servicios Reales',
-      price: 85000,
+      price: 69000,
       originalPrice: 105000,
-      priceFormatted: '$85.000',
+      priceFormatted: '$69.000',
       shippingNotice: 'Envíos a toda Colombia',
       description: 'Ideal para iniciar tu ciclo de fuerza, potencia y rendimiento muscular diario.',
       badge: null,
       isBestOption: false,
-      savingsBadge: 'Ahorras $20.000',
+      savingsBadge: 'Ahorras $36.000',
       isDynamicFlavorImage: true,
       staticImage: null,
     },
@@ -111,14 +111,14 @@ export const CreatinaLandingPage: React.FC<CreatinaLandingPageProps> = ({
       units: 2,
       name: 'El Dúo Promo (2 Tarros)',
       subname: '720g / 120 Servicios Totales',
-      price: 155000,
+      price: 115000,
       originalPrice: 210000,
-      priceFormatted: '$155.000',
+      priceFormatted: '$115.000',
       shippingNotice: 'Envío Express 24-48h',
       description: 'La opción predilecta de atletas: 4 meses de entrenamiento continuo sin interrupciones.',
       badge: 'MÁS VENDIDO',
       isBestOption: true,
-      savingsBadge: 'Ahorras $55.000',
+      savingsBadge: 'Ahorras $95.000',
       isDynamicFlavorImage: false,
       staticImage: '/images/landing/DUO Creatina DELTA PROMO.jpeg',
     },
@@ -127,34 +127,32 @@ export const CreatinaLandingPage: React.FC<CreatinaLandingPageProps> = ({
       units: 3,
       name: 'Arsenal x3 (Bodegón)',
       subname: '1.080g / 180 Servicios Élite',
-      price: 219000,
+      price: 159000,
       originalPrice: 315000,
-      priceFormatted: '$219.000',
+      priceFormatted: '$159.000',
       shippingNotice: 'Envío Gratis a Nivel Nacional',
       description: 'Máximo volumen y abastecimiento. Asegura tu saturación de fosfocreatina al mejor costo.',
       badge: 'MAYOR AHORRO',
       isBestOption: false,
-      savingsBadge: 'Ahorras $96.000',
+      savingsBadge: 'Ahorras $156.000',
       isDynamicFlavorImage: false,
       staticImage: '/images/landing/Bodegon DELTA x 3 UND SIN SABOR.jpeg',
-    },
-    {
-      id: 'creatina_x4',
-      units: 4,
-      name: 'Pack Batallón x4',
-      subname: '1.440g / 240 Servicios Pro',
-      price: 279000,
-      originalPrice: 420000,
-      priceFormatted: '$279.000',
-      shippingNotice: 'Envío Prioritario 100% Gratis',
-      description: 'La recarga definitiva para atletas de alto rendimiento o compartir en equipo.',
-      badge: 'PACK PROFESIONAL',
-      isBestOption: false,
-      savingsBadge: 'Ahorras $141.000',
-      isDynamicFlavorImage: false,
-      staticImage: '/images/landing/Bodegon DELTA x 4 UND CON SABOR.jpeg',
     }
   ];
+
+  // Estado para sabores por tarro en combos multitarro
+  const [comboFlavors, setComboFlavors] = useState<Record<string, string[]>>({
+    creatina_duo: ['Sin Sabor', 'Maracuyá'],
+    creatina_x3: ['Sin Sabor', 'Maracuyá', 'Uva'],
+  });
+
+  const handleComboFlavorChange = (bundleId: string, tubIndex: number, newFlavor: string) => {
+    setComboFlavors(prev => {
+      const currentList = prev[bundleId] ? [...prev[bundleId]] : [];
+      currentList[tubIndex] = newFlavor;
+      return { ...prev, [bundleId]: currentList };
+    });
+  };
 
   const [selectedBundleId, setSelectedBundleId] = useState<string>('creatina_duo');
 
@@ -330,10 +328,21 @@ export const CreatinaLandingPage: React.FC<CreatinaLandingPageProps> = ({
       badge: plan.badge || undefined,
     };
 
+    // Construcción clara del sabor según las unidades
+    let finalFlavor = selectedFlavor;
+    if (plan.units > 1) {
+      const assigned = comboFlavors[plan.id] || [];
+      const tubParts = Array.from({ length: plan.units }).map((_, idx) => {
+        const f = assigned[idx] || flavors[idx % flavors.length].name;
+        return `T${idx + 1}: ${f}`;
+      });
+      finalFlavor = tubParts.join(' · ');
+    }
+
     if (isBuyNow) {
-      onBuyNow(bundleTier, selectedFlavor, '360g (60 Servicios)');
+      onBuyNow(bundleTier, finalFlavor, '360g (60 Servicios)');
     } else {
-      onAddToCart(bundleTier, selectedFlavor, '360g (60 Servicios)');
+      onAddToCart(bundleTier, finalFlavor, '360g (60 Servicios)');
     }
   };
 
@@ -1182,8 +1191,8 @@ export const CreatinaLandingPage: React.FC<CreatinaLandingPageProps> = ({
             </div>
           </div>
 
-          {/* Grid de los 4 Combos solicitados */}
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 items-stretch">
+          {/* Grid de los Combos solicitados */}
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 items-stretch max-w-6xl mx-auto">
             {plans.map((plan) => {
               const cardImage = plan.isDynamicFlavorImage 
                 ? currentFlavorImage 
@@ -1244,6 +1253,52 @@ export const CreatinaLandingPage: React.FC<CreatinaLandingPageProps> = ({
                     <p className="text-xs text-slate-500 leading-relaxed pt-2 min-h-[48px]">
                       {plan.description}
                     </p>
+                  </div>
+
+                  {/* Selector de Sabores por cada tarro en el combo */}
+                  <div className="my-3 p-3 rounded-2xl bg-slate-50 border border-slate-200/80 text-left">
+                    <div className="text-[11px] font-black uppercase text-slate-700 tracking-wider mb-2 flex items-center justify-between">
+                      <span>{plan.units === 1 ? 'Sabor elegido:' : 'Elige el sabor de cada tarro:'}</span>
+                      <span className="text-[10px] text-[#4c6976] font-bold">{plan.units} {plan.units === 1 ? 'unidad' : 'unidades'}</span>
+                    </div>
+
+                    {plan.units === 1 ? (
+                      <select
+                        value={selectedFlavor}
+                        onChange={(e) => setSelectedFlavor(e.target.value)}
+                        className="w-full text-xs font-bold bg-white border border-slate-300 rounded-xl px-2.5 py-2 text-slate-800 focus:outline-none focus:ring-2 focus:ring-[#4c6976]"
+                      >
+                        {flavors.map(f => (
+                          <option key={f.name} value={f.name}>
+                            {f.icon} {f.name}
+                          </option>
+                        ))}
+                      </select>
+                    ) : (
+                      <div className="space-y-2">
+                        {Array.from({ length: plan.units }).map((_, tubIdx) => {
+                          const currentVal = (comboFlavors[plan.id] && comboFlavors[plan.id][tubIdx]) || flavors[tubIdx % flavors.length].name;
+                          return (
+                            <div key={tubIdx} className="flex items-center gap-2">
+                              <span className="text-[10px] font-black uppercase text-slate-500 w-14 shrink-0">
+                                Tarro {tubIdx + 1}:
+                              </span>
+                              <select
+                                value={currentVal}
+                                onChange={(e) => handleComboFlavorChange(plan.id, tubIdx, e.target.value)}
+                                className="w-full text-xs font-bold bg-white border border-slate-300 rounded-xl px-2 py-1.5 text-slate-800 focus:outline-none focus:ring-2 focus:ring-[#4c6976]"
+                              >
+                                {flavors.map(f => (
+                                  <option key={f.name} value={f.name}>
+                                    {f.icon} {f.name}
+                                  </option>
+                                ))}
+                              </select>
+                            </div>
+                          );
+                        })}
+                      </div>
+                    )}
                   </div>
 
                   {/* Botones de Compra: Negro llamativo que cambia a #4c6976 al dar clic */}
@@ -1377,7 +1432,7 @@ export const CreatinaLandingPage: React.FC<CreatinaLandingPageProps> = ({
 
       {/* Floating WhatsApp Button */}
       <a
-        href="https://wa.me/?text=Hola%2C%20quisiera%20pedir%20informaci%C3%B3n%20sobre%20la%20CREATINA%20MONOHIDRATO%20DELTA%20de%20Top%20One"
+        href="https://wa.me/573209141873?text=Hola%2C%20quisiera%20pedir%20informaci%C3%B3n%20sobre%20la%20CREATINA%20MONOHIDRATO%20DELTA%20de%20Top%20One"
         target="_blank"
         rel="noopener noreferrer"
         aria-label="Contactar por WhatsApp"

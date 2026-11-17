@@ -53,7 +53,7 @@ export const ThankYouPage: React.FC<ThankYouPageProps> = ({ order, onBackToStore
 
           <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
             <a
-              href={`https://wa.me/34600000000?text=${whatsappMessage}`}
+              href={`https://wa.me/573209141873?text=${whatsappMessage}`}
               target="_blank"
               rel="noopener noreferrer"
               className="py-2.5 px-5 bg-emerald-600 hover:bg-emerald-700 text-white rounded-xl text-xs font-bold transition-all shadow-xs flex items-center gap-2 cursor-pointer"

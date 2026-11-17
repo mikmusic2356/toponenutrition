@@ -83,7 +83,7 @@ export const PaymentRejectedPage: React.FC<PaymentStatusPageProps> = ({
             </button>
 
             <a
-              href={`https://wa.me/573000000000?text=${whatsappMessage}`}
+              href={`https://wa.me/573209141873?text=${whatsappMessage}`}
               target="_blank"
               rel="noopener noreferrer"
               className="w-full sm:w-auto py-3.5 px-6 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm transition-all shadow-xs flex items-center justify-center gap-2 cursor-pointer"

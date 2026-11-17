@@ -10,7 +10,7 @@ export const DEFAULT_PRODUCTS: Product[] = [
     "badge": "100% Pura Micronizada · 60 Servicios Reales",
     "rating": 4.99,
     "reviewsCount": 1850,
-    "basePrice": 85000,
+    "basePrice": 69000,
     "originalPrice": 105000,
     "flavors": [
       "Sin Sabor",
@@ -51,18 +51,18 @@ export const DEFAULT_PRODUCTS: Product[] = [
         "id": "creatina_unidad",
         "name": "La Unidad (1 Tarro)",
         "units": 1,
-        "price": 85000,
+        "price": 69000,
         "originalPrice": 105000,
-        "savingsText": "Ahorras $20.000"
+        "savingsText": "Ahorras $36.000"
       },
       {
         "id": "creatina_duo",
         "name": "El Dúo Promo (2 Tarros)",
         "units": 2,
-        "badge": "MÁS VENDIDO · AHORRA 26%",
-        "price": 155000,
+        "badge": "MÁS VENDIDO · AHORRA 45%",
+        "price": 115000,
         "originalPrice": 210000,
-        "savingsText": "Ahorras $55.000",
+        "savingsText": "Ahorras $95.000",
         "popular": true
       },
       {
@@ -70,18 +70,9 @@ export const DEFAULT_PRODUCTS: Product[] = [
         "name": "Arsenal x3 (Bodegón)",
         "units": 3,
         "badge": "MAYOR AHORRO · ENVÍO GRATIS",
-        "price": 219000,
+        "price": 159000,
         "originalPrice": 315000,
-        "savingsText": "Ahorras $96.000"
-      },
-      {
-        "id": "creatina_x4",
-        "name": "Pack Batallón x4",
-        "units": 4,
-        "badge": "PACK PROFESIONAL · ENVÍO GRATIS",
-        "price": 279000,
-        "originalPrice": 420000,
-        "savingsText": "Ahorras $141.000"
+        "savingsText": "Ahorras $156.000"
       }
     ],
     "benefits": [
@@ -252,18 +243,15 @@ export const DEFAULT_PRODUCTS: Product[] = [
     "badge": "Masa Inteligente con 6 Fuentes de Proteína + Quinoa Completa",
     "rating": 4.98,
     "reviewsCount": 1420,
-    "basePrice": 38.9,
-    "originalPrice": 46.9,
+    "basePrice": 69000,
+    "originalPrice": 85000,
     "flavors": [
-      "Vainilla Coco",
-      "Choco Moca",
-      "Cookies & Cream"
+      "Vainilla Coco"
     ],
     "sizes": [
       "2 LBS (Bolsa Tactical)",
       "3 LBS (Bote 1362g)",
-      "7 LBS (Bolsa Pro)",
-      "11 LBS (Caja Batallón)"
+      "7 LBS (Bolsa Pro)"
     ],
     "imageType": "custom",
     "customImageUrl": "/brochure/imagenes/DOC-20250922-WA0000._page-0004.jpg",
@@ -292,33 +280,31 @@ export const DEFAULT_PRODUCTS: Product[] = [
     "published": true,
     "bundles": [
       {
-        "id": "bundle_tank_1",
-        "name": "1 Bote (3 LBS / 1362g)",
+        "id": "tank_2lbs",
+        "name": "Bolsa Táctica 2 LBS",
         "units": 1,
-        "price": 38.9,
-        "originalPrice": 46.9,
-        "savingsText": "Ahorro 8.00€"
+        "price": 69000,
+        "originalPrice": 85000,
+        "savingsText": "Ahorras $16.000"
       },
       {
-        "id": "bundle_tank_2",
-        "name": "Pack Dúo Masa Táctica (2 x 3 LBS)",
-        "units": 2,
-        "badge": "MÁS VENDIDO · AHORRA 26%",
-        "price": 68.9,
-        "originalPrice": 93.8,
-        "savingsText": "Ahorras 24.90€",
-        "popular": true,
-        "freeGift": "Shaker Pro Táctico TopOne Gratis"
+        "id": "tank_3lbs",
+        "name": "Bote Mediano 3 LBS",
+        "units": 1,
+        "badge": "MÁS VENDIDO",
+        "price": 89000,
+        "originalPrice": 115000,
+        "savingsText": "Ahorras $26.000",
+        "popular": true
       },
       {
-        "id": "bundle_tank_3",
-        "name": "Arsenal Batallón (Bolsa Pro 7 LBS + 3 LBS)",
-        "units": 3,
+        "id": "tank_7lbs",
+        "name": "Bolsa Pro 7 LBS (Gigante)",
+        "units": 1,
         "badge": "MÁXIMO VOLUMEN · ENVÍO GRATIS",
-        "price": 89.9,
-        "originalPrice": 124.9,
-        "savingsText": "Ahorras 35.00€",
-        "freeGift": "Shaker Pro + Toalla Táctica + Envío 24h Gratis"
+        "price": 195000,
+        "originalPrice": 240000,
+        "savingsText": "Ahorras $45.000"
       }
     ],
     "benefits": [

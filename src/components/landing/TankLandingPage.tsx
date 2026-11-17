@@ -42,14 +42,18 @@ export const TankLandingPage: React.FC<TankLandingPageProps> = ({
       icon: '🥥🍃', 
       desc: 'Suave, refrescante y natural con coco orgánico',
       image: '/images/landing/TANK-VAINILLA-7-lbs-2025.png',
-      badgeImage: '/icono-vainilla-coco.jpg'
+      badgeImage: '/icono-vainilla-coco.jpg',
+      available: true,
+      badgeText: 'Disponible'
     },
     { 
       name: 'Choco Moca', 
       icon: '🍫☕', 
-      desc: 'Intenso cacao con toque tostado gourmet de café',
+      desc: 'Intenso cacao con toque tostado gourmet de café (Próximamente)',
       image: '/images/landing/TANK-CHOCO-MOCA-7lbs-2025.png',
-      badgeImage: '/choco-moca.jpg'
+      badgeImage: '/choco-moca.jpg',
+      available: false,
+      badgeText: 'Muy pronto'
     },
   ];
   const [selectedFlavor, setSelectedFlavor] = useState<string>('Vainilla Coco');
@@ -394,29 +398,46 @@ export const TankLandingPage: React.FC<TankLandingPageProps> = ({
               <div className="grid grid-cols-2 gap-3">
                 {flavors.map((flv) => {
                   const isSelected = selectedFlavor === flv.name;
+                  const isAvailable = flv.available !== false;
                   return (
                     <button
                       key={flv.name}
-                      onClick={() => setSelectedFlavor(flv.name)}
-                      className={`relative p-2 rounded-2xl border transition-all cursor-pointer flex items-center gap-3 overflow-hidden text-left group ${
-                        isSelected
-                          ? 'border-[#9af91e] bg-[#9af91e]/15 ring-2 ring-[#9af91e]/60 shadow-[0_0_20px_rgba(154,249,30,0.25)]'
-                          : 'border-neutral-800 bg-neutral-950/90 hover:border-neutral-700 hover:bg-neutral-900/80'
+                      onClick={() => isAvailable && setSelectedFlavor(flv.name)}
+                      disabled={!isAvailable}
+                      className={`relative p-2 rounded-2xl border transition-all flex items-center gap-3 overflow-hidden text-left group ${
+                        !isAvailable
+                          ? 'border-neutral-800/60 bg-neutral-950/50 opacity-60 cursor-not-allowed'
+                          : isSelected
+                          ? 'border-[#9af91e] bg-[#9af91e]/15 ring-2 ring-[#9af91e]/60 shadow-[0_0_20px_rgba(154,249,30,0.25)] cursor-pointer'
+                          : 'border-neutral-800 bg-neutral-950/90 hover:border-neutral-700 hover:bg-neutral-900/80 cursor-pointer'
                       }`}
                     >
                       <div className="relative w-14 h-14 rounded-xl overflow-hidden shrink-0 border border-neutral-700/60 bg-neutral-900">
                         <img
                           src={flv.badgeImage}
                           alt={flv.name}
-                          className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105"
+                          className={`w-full h-full object-cover transition-transform duration-300 ${isAvailable ? 'group-hover:scale-105' : 'grayscale'}`}
                         />
+                        {!isAvailable && (
+                          <div className="absolute inset-0 bg-black/60 flex items-center justify-center">
+                            <span className="text-[9px] font-black uppercase text-amber-400 bg-black/80 px-1 py-0.5 rounded">
+                              Pronto
+                            </span>
+                          </div>
+                        )}
                       </div>
                       <div className="min-w-0 pr-1">
-                        <div className={`text-xs font-black tracking-tight truncate ${isSelected ? 'text-[#9af91e]' : 'text-white'}`}>
+                        <div className={`text-xs font-black tracking-tight truncate ${isSelected ? 'text-[#9af91e]' : isAvailable ? 'text-white' : 'text-neutral-400'}`}>
                           {flv.name}
                         </div>
-                        <div className="text-[10px] text-neutral-400 font-medium truncate">
-                          Sabor oficial
+                        <div className="text-[10px] font-medium truncate flex items-center gap-1">
+                          {isAvailable ? (
+                            <span className="text-neutral-400">Sabor oficial</span>
+                          ) : (
+                            <span className="px-1.5 py-0.2 rounded bg-amber-500/20 text-amber-300 font-bold text-[9px] border border-amber-500/30">
+                              Muy pronto
+                            </span>
+                          )}
                         </div>
                       </div>
                     </button>
@@ -1357,24 +1378,36 @@ export const TankLandingPage: React.FC<TankLandingPageProps> = ({
             {/* Selector de Sabor para la Compra */}
             <div className="mt-8 inline-flex items-center gap-2 p-1.5 rounded-2xl bg-neutral-900 border border-neutral-800">
               <span className="text-xs font-bold text-neutral-400 px-3">Sabor seleccionado:</span>
-              {flavors.map(f => (
-                <button
-                  key={f.name}
-                  onClick={() => setSelectedFlavor(f.name)}
-                  className={`px-3 py-1.5 rounded-xl text-xs font-black transition-all cursor-pointer flex items-center gap-2 ${
-                    selectedFlavor === f.name
-                      ? 'bg-[#9af91e] text-neutral-950 shadow-md'
-                      : 'text-neutral-300 hover:text-white hover:bg-neutral-800'
-                  }`}
-                >
-                  <img
-                    src={f.badgeImage}
-                    alt={f.name}
-                    className="w-5 h-5 rounded-md object-cover border border-neutral-700/50"
-                  />
-                  <span>{f.name}</span>
-                </button>
-              ))}
+              {flavors.map(f => {
+                const isAvail = f.available !== false;
+                const isSel = selectedFlavor === f.name;
+                return (
+                  <button
+                    key={f.name}
+                    onClick={() => isAvail && setSelectedFlavor(f.name)}
+                    disabled={!isAvail}
+                    className={`px-3 py-1.5 rounded-xl text-xs font-black transition-all flex items-center gap-2 ${
+                      !isAvail
+                        ? 'opacity-50 cursor-not-allowed bg-neutral-950/60 text-neutral-500 border border-neutral-800'
+                        : isSel
+                        ? 'bg-[#9af91e] text-neutral-950 shadow-md cursor-pointer'
+                        : 'text-neutral-300 hover:text-white hover:bg-neutral-800 cursor-pointer'
+                    }`}
+                  >
+                    <img
+                      src={f.badgeImage}
+                      alt={f.name}
+                      className={`w-5 h-5 rounded-md object-cover border border-neutral-700/50 ${!isAvail ? 'grayscale' : ''}`}
+                    />
+                    <span>{f.name}</span>
+                    {!isAvail && (
+                      <span className="text-[9px] font-bold px-1.5 py-0.5 rounded bg-amber-400/20 text-amber-300 border border-amber-400/30">
+                        Muy pronto
+                      </span>
+                    )}
+                  </button>
+                );
+              })}
             </div>
           </div>
 
@@ -1594,7 +1627,7 @@ export const TankLandingPage: React.FC<TankLandingPageProps> = ({
 
       {/* Floating WhatsApp Button */}
       <a
-        href="https://wa.me/?text=Hola%2C%20quisiera%20pedir%20informaci%C3%B3n%20sobre%20TANK%20STRONGER%20MASS%20GAINER%20de%20Top%20One"
+        href="https://wa.me/573209141873?text=Hola%2C%20quisiera%20pedir%20informaci%C3%B3n%20sobre%20TANK%20STRONGER%20MASS%20GAINER%20de%20Top%20One"
         target="_blank"
         rel="noopener noreferrer"
         aria-label="Contactar por WhatsApp"

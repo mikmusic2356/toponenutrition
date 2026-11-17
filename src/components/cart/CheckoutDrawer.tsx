@@ -202,7 +202,7 @@ export const CheckoutDrawer: React.FC<CheckoutDrawerProps> = ({
         notes ? `*Notas de entrega:* ${notes}%0A` : ''
       }%0A*Productos:*%0A${summaryText}%0A%0A*Total:* ${formatCOP(total)}`;
 
-      window.open(`https://wa.me/573000000000?text=${message}`, '_blank');
+      window.open(`https://wa.me/573209141873?text=${message}`, '_blank');
     }
 
     onCompleteOrder(newOrder);
@@ -284,8 +284,11 @@ export const CheckoutDrawer: React.FC<CheckoutDrawerProps> = ({
                         <h4 className="text-xs font-normal text-slate-900 font-gunplay uppercase tracking-wide truncate">
                           {item.product.name}
                         </h4>
-                        <div className="text-[11px] text-slate-500 mt-0.5 truncate">
-                          {item.bundle.name} · {item.selectedFlavor} · {item.selectedSize}
+                        <div className="text-[11px] text-slate-500 mt-0.5">
+                          <span className="font-semibold text-slate-700">{item.bundle.name}</span> · {item.selectedSize}
+                        </div>
+                        <div className="text-[11px] text-[#4c6976] font-medium mt-0.5 bg-slate-100/80 px-2 py-0.5 rounded inline-block">
+                          🎯 {item.selectedFlavor}
                         </div>
                         {item.bundle.freeGift && (
                           <div className="text-[10px] text-emerald-700 font-medium mt-0.5 truncate">
