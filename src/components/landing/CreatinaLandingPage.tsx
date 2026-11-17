@@ -98,7 +98,9 @@ export const CreatinaLandingPage: React.FC<CreatinaLandingPageProps> = ({
       price: 69000,
       originalPrice: 105000,
       priceFormatted: '$69.000',
-      shippingNotice: 'Envíos a toda Colombia',
+      shippingCost: 10000,
+      shippingNotice: 'Envío adicional: +$10.000 COP',
+      freeShipping: false,
       description: 'Ideal para iniciar tu ciclo de fuerza, potencia y rendimiento muscular diario.',
       badge: null,
       isBestOption: false,
@@ -114,7 +116,9 @@ export const CreatinaLandingPage: React.FC<CreatinaLandingPageProps> = ({
       price: 115000,
       originalPrice: 210000,
       priceFormatted: '$115.000',
-      shippingNotice: 'Envío Express 24-48h',
+      shippingCost: 0,
+      shippingNotice: 'Envío Express 100% GRATIS',
+      freeShipping: true,
       description: 'La opción predilecta de atletas: 4 meses de entrenamiento continuo sin interrupciones.',
       badge: 'MÁS VENDIDO',
       isBestOption: true,
@@ -130,7 +134,9 @@ export const CreatinaLandingPage: React.FC<CreatinaLandingPageProps> = ({
       price: 159000,
       originalPrice: 315000,
       priceFormatted: '$159.000',
-      shippingNotice: 'Envío Gratis a Nivel Nacional',
+      shippingCost: 0,
+      shippingNotice: 'Envío Prioritario 100% GRATIS',
+      freeShipping: true,
       description: 'Máximo volumen y abastecimiento. Asegura tu saturación de fosfocreatina al mejor costo.',
       badge: 'MAYOR AHORRO',
       isBestOption: false,
@@ -348,6 +354,25 @@ export const CreatinaLandingPage: React.FC<CreatinaLandingPageProps> = ({
 
   return (
     <div className="bg-[#f8fafc] text-slate-800 font-sans selection:bg-[#4c6976] selection:text-white min-h-screen">
+
+      {/* FRANJA ROJA LLAMATIVA: ENVÍO GRATIS EN COMBOS (DÚO Y X3) */}
+      <aside aria-label="Aviso de Envíos" className="w-full bg-gradient-to-r from-red-600 via-rose-600 to-red-600 text-white shadow-md sticky top-0 z-30 overflow-hidden border-b border-red-700">
+        <div className="max-w-7xl mx-auto px-4 py-2 sm:py-2.5 flex items-center justify-center gap-2 sm:gap-3 text-center">
+          <span className="inline-flex items-center justify-center w-6 h-6 rounded-full bg-white text-red-600 text-xs font-black shrink-0 animate-bounce shadow">
+            ⚡
+          </span>
+          <div className="text-xs sm:text-sm font-black uppercase tracking-wider">
+            <span>¡PROMO EXCLUSIVA! </span>
+            <span className="bg-white text-red-600 px-2 py-0.5 rounded-md mx-1 shadow-xs font-black">
+              ENVÍO 100% GRATIS
+            </span>
+            <span>EN COMBOS DÚO (2 UNIDADES) Y ARSENAL X3 A TODA COLOMBIA</span>
+          </div>
+          <span className="hidden md:inline-block text-[11px] font-bold text-red-100 bg-red-700/60 px-2 py-0.5 rounded-full border border-red-400/40">
+            (1 Unidad: +$10.000 de envío)
+          </span>
+        </div>
+      </aside>
 
       {/* ======================================================== */}
       {/* VISTA MÓVIL: SECUENCIA DE IMÁGENES + SABORES + COMBOS    */}
@@ -1245,12 +1270,22 @@ export const CreatinaLandingPage: React.FC<CreatinaLandingPageProps> = ({
                       </div>
                     </div>
 
-                    <div className="text-[11px] font-bold text-slate-600 flex items-center justify-center gap-1.5 pt-1">
-                      <Truck className="w-3.5 h-3.5 text-[#4c6976]" />
-                      <span>{plan.shippingNotice}</span>
+                    {/* Aviso de Envío: Rojo si tiene costo de envío, Verde si es Envío Gratis */}
+                    <div className="pt-2">
+                      {plan.freeShipping ? (
+                        <div className="inline-flex items-center justify-center gap-1.5 px-3 py-1 rounded-full bg-red-600 text-white text-[11px] font-black uppercase tracking-wider shadow-sm animate-pulse">
+                          <Truck className="w-3.5 h-3.5 stroke-[2.5]" />
+                          <span>¡ENVÍO GRATIS!</span>
+                        </div>
+                      ) : (
+                        <div className="inline-flex items-center justify-center gap-1.5 px-3 py-1 rounded-full bg-amber-100 text-amber-900 border border-amber-300 text-[11px] font-bold">
+                          <Truck className="w-3.5 h-3.5 text-amber-700" />
+                          <span>Envío adicional: +$10.000 COP</span>
+                        </div>
+                      )}
                     </div>
 
-                    <p className="text-xs text-slate-500 leading-relaxed pt-2 min-h-[48px]">
+                    <p className="text-xs text-slate-500 leading-relaxed pt-2 min-h-[44px]">
                       {plan.description}
                     </p>
                   </div>

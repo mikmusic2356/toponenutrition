@@ -87,8 +87,13 @@ export const CheckoutDrawer: React.FC<CheckoutDrawerProps> = ({
   if (!isOpen) return null;
 
   const subtotal = cartItems.reduce((acc, item) => acc + item.bundle.price * item.quantity, 0);
-  const freeShippingThreshold = 0; // Envíos gratis a toda Colombia en combos TopOne
-  const shippingCost = 0;
+
+  // Regla de envío:
+  // - Para creatina: 1 unidad sola paga $10.000 COP de envío.
+  // - Si el carrito tiene combos de 2 o 3 unidades (o total >= 2 unidades), el envío es GRATIS ($0).
+  const totalUnits = cartItems.reduce((acc, item) => acc + (item.bundle.units || 1) * item.quantity, 0);
+  const isSingleUnitCreatina = cartItems.length === 1 && totalUnits === 1 && (cartItems[0].product.slug === 'creatina-monohidrato' || cartItems[0].product.id === 'prod_creatina_01');
+  const shippingCost = isSingleUnitCreatina ? 10000 : 0;
   const total = subtotal + shippingCost;
 
   const handlePlaceOrder = async (e: React.FormEvent) => {
@@ -231,12 +236,21 @@ export const CheckoutDrawer: React.FC<CheckoutDrawerProps> = ({
           </button>
         </div>
 
-        {/* Free Shipping Meter */}
+        {/* Free Shipping Meter / Info */}
         <div className="bg-slate-50 px-5 py-2.5 border-b border-slate-200 text-xs">
-          <div className="flex items-center gap-1.5 text-emerald-700 font-bold">
-            <Check className="w-4 h-4 text-emerald-600" />
-            <span>¡Genial! Cobertura con envíos a toda Colombia</span>
-          </div>
+          {shippingCost === 0 ? (
+            <div className="flex items-center gap-1.5 text-red-600 font-black">
+              <span className="w-2 h-2 rounded-full bg-red-600 animate-pulse" />
+              <span>¡Felicidades! Tienes ENVÍO 100% GRATIS a toda Colombia</span>
+            </div>
+          ) : (
+            <div className="flex items-center justify-between text-slate-700 font-medium">
+              <span className="text-[11px]">Envío: <strong>$10.000 COP</strong> (1 unidad)</span>
+              <span className="text-[11px] font-black text-red-600 bg-red-50 border border-red-200 px-2 py-0.5 rounded-full">
+                ¡Lleva 2 o más y obtén Envío GRATIS!
+              </span>
+            </div>
+          )}
         </div>
 
         {/* Drawer Content */}
