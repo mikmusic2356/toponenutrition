@@ -243,7 +243,7 @@ export const DEFAULT_PRODUCTS: Product[] = [
     "badge": "Masa Inteligente con 6 Fuentes de Proteína + Quinoa Completa",
     "rating": 4.98,
     "reviewsCount": 1420,
-    "basePrice": 69000,
+    "basePrice": 79000,
     "originalPrice": 85000,
     "flavors": [
       "Vainilla Coco"
@@ -283,9 +283,9 @@ export const DEFAULT_PRODUCTS: Product[] = [
         "id": "tank_2lbs",
         "name": "Bolsa Táctica 2 LBS",
         "units": 1,
-        "price": 69000,
+        "price": 79000,
         "originalPrice": 85000,
-        "savingsText": "Ahorras $16.000"
+        "savingsText": "Ahorras $6.000"
       },
       {
         "id": "tank_3lbs",
