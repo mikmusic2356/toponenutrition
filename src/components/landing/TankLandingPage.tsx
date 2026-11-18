@@ -41,7 +41,7 @@ export const TankLandingPage: React.FC<TankLandingPageProps> = ({
       name: 'Vainilla Coco', 
       icon: '🥥🍃', 
       desc: 'Suave, refrescante y natural con coco orgánico',
-      image: '/images/landing/TANK-VAINILLA-7-lbs-2025.png',
+      image: '/images/landing/tank-7libras-mas-shaker.jpg',
       badgeImage: '/icono-vainilla-coco.jpg',
       available: true,
       badgeText: 'Disponible'
@@ -74,7 +74,7 @@ export const TankLandingPage: React.FC<TankLandingPageProps> = ({
     // 7lbs
     return isChoco
       ? '/images/landing/TANK-CHOCO-MOCA-7lbs-2025.png'
-      : '/images/landing/TANK-VAINILLA-7-lbs-2025.png';
+      : '/images/landing/tank-7libras-mas-shaker.jpg';
   };
 
   // Imagen activa para el Hero (7 LBS por defecto o según sabor)
@@ -143,7 +143,7 @@ export const TankLandingPage: React.FC<TankLandingPageProps> = ({
       shippingNotice: 'Envío Prioritario 100% GRATIS',
       freeShipping: true,
       description: 'Máximo rendimiento y volumen pesado. Mayor valor por gramo de proteína y quinoa.',
-      image: '/images/landing/TANK-VAINILLA-7-lbs-2025.png',
+      image: '/images/landing/tank-7libras-mas-shaker.jpg',
       badge: 'MAYOR AHORRO',
       isBestOption: false,
       savingsBadge: 'Ahorras 25%'
