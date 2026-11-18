@@ -89,11 +89,13 @@ export const CheckoutDrawer: React.FC<CheckoutDrawerProps> = ({
   const subtotal = cartItems.reduce((acc, item) => acc + item.bundle.price * item.quantity, 0);
 
   // Regla de envío:
-  // - Para creatina: 1 unidad sola paga $10.000 COP de envío.
-  // - Si el carrito tiene combos de 2 o 3 unidades (o total >= 2 unidades), el envío es GRATIS ($0).
+  // - Para creatina: 1 unidad sola paga $10.000 COP de envío; combos de 2 o 3 unidades: GRATIS.
+  // - Para TANK: 2 LBS sola paga $10.000 COP de envío; presentaciones de 3 LBS y 7 LBS (o 2+ ítems): GRATIS.
   const totalUnits = cartItems.reduce((acc, item) => acc + (item.bundle.units || 1) * item.quantity, 0);
   const isSingleUnitCreatina = cartItems.length === 1 && totalUnits === 1 && (cartItems[0].product.slug === 'creatina-monohidrato' || cartItems[0].product.id === 'prod_creatina_01');
-  const shippingCost = isSingleUnitCreatina ? 10000 : 0;
+  const isSingleTank2lbs = cartItems.length === 1 && cartItems[0].quantity === 1 && (cartItems[0].bundle.id === 'tank_2lbs' || cartItems[0].selectedSize?.includes('2 LBS') || cartItems[0].bundle.name?.includes('2 LBS'));
+  const isFreeShipping = (!isSingleUnitCreatina && !isSingleTank2lbs) || totalUnits >= 2;
+  const shippingCost = isFreeShipping ? 0 : 10000;
   const total = subtotal + shippingCost;
 
   const handlePlaceOrder = async (e: React.FormEvent) => {

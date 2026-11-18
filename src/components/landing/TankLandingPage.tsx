@@ -106,9 +106,10 @@ export const TankLandingPage: React.FC<TankLandingPageProps> = ({
       units: 1,
       name: 'Presentación x 2 LBS',
       subname: 'Arranque Táctico / Doypack',
-      price: 79000,
-      priceFormatted: '$79.000',
-      shippingNotice: 'Envíos a toda Colombia',
+      price: 69000,
+      priceFormatted: '$69.000',
+      shippingNotice: 'Envío adicional: +$10.000 COP',
+      freeShipping: false,
       description: 'Ideal para probar la fórmula y arrancar tu fase de superávit calórico.',
       image: '/images/landing/TANK-Vainilla-coco-2lbss-2025.png',
       badge: null,
@@ -121,9 +122,10 @@ export const TankLandingPage: React.FC<TankLandingPageProps> = ({
       units: 1,
       name: 'Container x 3 LBS',
       subname: 'Volumen Táctico Continuo',
-      price: 89000,
-      priceFormatted: '$89.000',
-      shippingNotice: 'Envío Express 24-48h',
+      price: 95000,
+      priceFormatted: '$95.000',
+      shippingNotice: 'Envío 100% GRATIS',
+      freeShipping: true,
       description: 'La presentación favorita: más tomas, constancia y progreso sostenido.',
       image: '/images/landing/TANK-VAINILLA-3-lbs-2025.png',
       badge: 'MÁS VENDIDO',
@@ -136,9 +138,10 @@ export const TankLandingPage: React.FC<TankLandingPageProps> = ({
       units: 1,
       name: 'Container x 7 LBS',
       subname: 'Masa Muscular de Élite',
-      price: 195000,
-      priceFormatted: '$195.000',
-      shippingNotice: 'Envío Gratis a Nivel Nacional',
+      price: 190000,
+      priceFormatted: '$190.000',
+      shippingNotice: 'Envío Prioritario 100% GRATIS',
+      freeShipping: true,
       description: 'Máximo rendimiento y volumen pesado. Mayor valor por gramo de proteína y quinoa.',
       image: '/images/landing/TANK-VAINILLA-7-lbs-2025.png',
       badge: 'MAYOR AHORRO',
@@ -322,6 +325,25 @@ export const TankLandingPage: React.FC<TankLandingPageProps> = ({
 
   return (
     <div className="min-h-screen bg-[#070707] text-white font-sans selection:bg-[#9af91e] selection:text-black overflow-x-hidden w-full max-w-full">
+      
+      {/* FRANJA ROJA LLAMATIVA: ENVÍO GRATIS EN PRESENTACIONES DE 3 LBS Y 7 LBS */}
+      <aside aria-label="Aviso de Envíos TANK" className="w-full bg-gradient-to-r from-red-600 via-rose-600 to-red-600 text-white shadow-md sticky top-0 z-30 overflow-hidden border-b border-red-700">
+        <div className="max-w-7xl mx-auto px-4 py-2 sm:py-2.5 flex items-center justify-center gap-2 sm:gap-3 text-center">
+          <span className="inline-flex items-center justify-center w-6 h-6 rounded-full bg-white text-red-600 text-xs font-black shrink-0 animate-bounce shadow">
+            ⚡
+          </span>
+          <div className="text-xs sm:text-sm font-black uppercase tracking-wider">
+            <span>¡OFERTA TÁCTICA! </span>
+            <span className="bg-white text-red-600 px-2 py-0.5 rounded-md mx-1 shadow-xs font-black">
+              ENVÍO 100% GRATIS
+            </span>
+            <span>EN TANK STRONGER 3 LBS ($95.000) Y 7 LBS ($190.000) A TODA COLOMBIA</span>
+          </div>
+          <span className="hidden md:inline-block text-[11px] font-bold text-red-100 bg-red-700/60 px-2 py-0.5 rounded-full border border-red-400/40">
+            (2 LBS: +$10.000 de envío)
+          </span>
+        </div>
+      </aside>
       
       {/* ======================================================== */}
       {/* TOP BANNER TÁCTICO                                       */}
@@ -1456,8 +1478,19 @@ export const TankLandingPage: React.FC<TankLandingPageProps> = ({
                       {plan.priceFormatted}
                     </div>
 
-                    <div className="inline-block px-3 py-1 rounded-full bg-neutral-900 border border-neutral-800 text-[11px] text-neutral-300 font-medium">
-                      {plan.shippingNotice}
+                    {/* Aviso de Envío: Rojo si es Envío Gratis, Ámbar si es con costo */}
+                    <div className="pt-1">
+                      {plan.freeShipping ? (
+                        <div className="inline-flex items-center justify-center gap-1.5 px-3 py-1 rounded-full bg-red-600 text-white text-[11px] font-black uppercase tracking-wider shadow-sm animate-pulse">
+                          <Truck className="w-3.5 h-3.5 stroke-[2.5]" />
+                          <span>¡ENVÍO GRATIS!</span>
+                        </div>
+                      ) : (
+                        <div className="inline-flex items-center justify-center gap-1.5 px-3 py-1 rounded-full bg-neutral-900 border border-neutral-700 text-amber-300 text-[11px] font-bold">
+                          <Truck className="w-3.5 h-3.5 text-amber-400" />
+                          <span>Envío adicional: +$10.000 COP</span>
+                        </div>
+                      )}
                     </div>
 
                     <p className="text-xs text-neutral-400 min-h-[36px] flex items-center justify-center">

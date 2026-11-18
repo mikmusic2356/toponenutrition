@@ -243,7 +243,7 @@ export const DEFAULT_PRODUCTS: Product[] = [
     "badge": "Masa Inteligente con 6 Fuentes de Proteína + Quinoa Completa",
     "rating": 4.98,
     "reviewsCount": 1420,
-    "basePrice": 79000,
+    "basePrice": 69000,
     "originalPrice": 85000,
     "flavors": [
       "Vainilla Coco"
@@ -283,18 +283,18 @@ export const DEFAULT_PRODUCTS: Product[] = [
         "id": "tank_2lbs",
         "name": "Bolsa Táctica 2 LBS",
         "units": 1,
-        "price": 79000,
+        "price": 69000,
         "originalPrice": 85000,
-        "savingsText": "Ahorras $6.000"
+        "savingsText": "Ahorras $16.000"
       },
       {
         "id": "tank_3lbs",
         "name": "Bote Mediano 3 LBS",
         "units": 1,
         "badge": "MÁS VENDIDO",
-        "price": 89000,
+        "price": 95000,
         "originalPrice": 115000,
-        "savingsText": "Ahorras $26.000",
+        "savingsText": "Ahorras $20.000",
         "popular": true
       },
       {
@@ -302,9 +302,9 @@ export const DEFAULT_PRODUCTS: Product[] = [
         "name": "Bolsa Pro 7 LBS (Gigante)",
         "units": 1,
         "badge": "MÁXIMO VOLUMEN · ENVÍO GRATIS",
-        "price": 195000,
+        "price": 190000,
         "originalPrice": 240000,
-        "savingsText": "Ahorras $45.000"
+        "savingsText": "Ahorras $50.000"
       }
     ],
     "benefits": [
