@@ -136,15 +136,15 @@ export const TankLandingPage: React.FC<TankLandingPageProps> = ({
       id: 'tank_7lbs',
       sizeKey: '7lbs' as const,
       units: 1,
-      name: 'Container x 7 LBS',
-      subname: 'Masa Muscular de Élite',
-      price: 190000,
-      priceFormatted: '$190.000',
+      name: 'Container x 7 LBS + Shaker Gratis',
+      subname: 'Masa Muscular de Élite + Regalo',
+      price: 199000,
+      priceFormatted: '$199.000',
       shippingNotice: 'Envío Prioritario 100% GRATIS',
       freeShipping: true,
-      description: 'Máximo rendimiento y volumen pesado. Mayor valor por gramo de proteína y quinoa.',
+      description: 'Máximo rendimiento y volumen pesado. Incluye Shaker Pro Oficial de regalo.',
       image: '/images/landing/tank-7libras-mas-shaker.jpg',
-      badge: 'MAYOR AHORRO',
+      badge: 'MAYOR AHORRO + SHAKER',
       isBestOption: false,
       savingsBadge: 'Ahorras 25%'
     }
@@ -337,7 +337,7 @@ export const TankLandingPage: React.FC<TankLandingPageProps> = ({
             <span className="bg-white text-red-600 px-2 py-0.5 rounded-md mx-1 shadow-xs font-black">
               ENVÍO 100% GRATIS
             </span>
-            <span>EN TANK STRONGER 3 LBS ($95.000) Y 7 LBS ($190.000) A TODA COLOMBIA</span>
+            <span>EN TANK STRONGER 3 LBS ($95.000) Y 7 LBS + SHAKER ($199.000) A TODA COLOMBIA</span>
           </div>
           <span className="hidden md:inline-block text-[11px] font-bold text-red-100 bg-red-700/60 px-2 py-0.5 rounded-full border border-red-400/40">
             (2 LBS: +$10.000 de envío)

@@ -299,12 +299,13 @@ export const DEFAULT_PRODUCTS: Product[] = [
       },
       {
         "id": "tank_7lbs",
-        "name": "Bolsa Pro 7 LBS (Gigante)",
+        "name": "Container x 7 LBS + Shaker Gratis",
         "units": 1,
         "badge": "MÁXIMO VOLUMEN · ENVÍO GRATIS",
-        "price": 190000,
+        "price": 199000,
         "originalPrice": 240000,
-        "savingsText": "Ahorras $50.000"
+        "savingsText": "Ahorras $41.000",
+        "freeGift": "Shaker Oficial TopOne Gratis"
       }
     ],
     "benefits": [
