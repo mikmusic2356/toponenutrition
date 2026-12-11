@@ -53,7 +53,7 @@ export const TankLandingPage: React.FC<TankLandingPageProps> = ({
       image: '/images/landing/TANK-CHOCO-MOCA-7lbs-2025.png',
       badgeImage: '/choco-moca.jpg',
       available: false,
-      badgeText: 'Muy pronto'
+      badgeText: 'Próximamente'
     },
   ];
   const [selectedFlavor, setSelectedFlavor] = useState<string>('Vainilla Coco');
@@ -443,7 +443,7 @@ export const TankLandingPage: React.FC<TankLandingPageProps> = ({
                         {!isAvailable && (
                           <div className="absolute inset-0 bg-black/60 flex items-center justify-center">
                             <span className="text-[9px] font-black uppercase text-amber-400 bg-black/80 px-1 py-0.5 rounded">
-                              Pronto
+                              Próximamente
                             </span>
                           </div>
                         )}
@@ -457,7 +457,7 @@ export const TankLandingPage: React.FC<TankLandingPageProps> = ({
                             <span className="text-neutral-400">Sabor oficial</span>
                           ) : (
                             <span className="px-1.5 py-0.2 rounded bg-amber-500/20 text-amber-300 font-bold text-[9px] border border-amber-500/30">
-                              Muy pronto
+                              Próximamente
                             </span>
                           )}
                         </div>
@@ -1424,7 +1424,7 @@ export const TankLandingPage: React.FC<TankLandingPageProps> = ({
                     <span>{f.name}</span>
                     {!isAvail && (
                       <span className="text-[9px] font-bold px-1.5 py-0.5 rounded bg-amber-400/20 text-amber-300 border border-amber-400/30">
-                        Muy pronto
+                        Próximamente
                       </span>
                     )}
                   </button>
