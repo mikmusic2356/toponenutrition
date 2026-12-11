@@ -14,6 +14,7 @@ import { ProductLandingPage } from './components/landing/ProductLandingPage';
 import { TankLandingPage } from './components/landing/TankLandingPage';
 import { CreatinaLandingPage } from './components/landing/CreatinaLandingPage';
 import { AdminDashboard } from './components/admin/AdminDashboard';
+import { AdminLogin } from './components/admin/AdminLogin';
 import { CheckoutDrawer } from './components/cart/CheckoutDrawer';
 import { ThankYouPage } from './components/cart/ThankYouPage';
 import { PaymentRejectedPage } from './components/cart/PaymentRejectedPage';
@@ -166,8 +167,22 @@ export default function App() {
   };
 
   const [activeProduct, setActiveProduct] = useState<Product>(() => getProductFromUrl(products));
+  const [isAdminAuthenticated, setIsAdminAuthenticated] = useState<boolean>(() => {
+    try {
+      return sessionStorage.getItem('topone_admin_auth') === 'true';
+    } catch {
+      return false;
+    }
+  });
   const [isAdminView, setIsAdminView] = useState<boolean>(() => {
-    return window.location.search.includes('admin=true');
+    const hash = window.location.hash.replace('#', '');
+    return (
+      window.location.search.includes('admin=true') ||
+      hash === '/admin' ||
+      hash === 'admin' ||
+      hash === '/login' ||
+      hash === 'login'
+    );
   });
 
   // View state: 'product' | 'blog_index' | 'blog_post'
@@ -289,7 +304,13 @@ export default function App() {
       const hash = window.location.hash.replace('#', '');
       const search = new URLSearchParams(window.location.search);
 
-      if (search.get('admin') === 'true') {
+      if (
+        search.get('admin') === 'true' ||
+        hash === '/admin' ||
+        hash === 'admin' ||
+        hash === '/login' ||
+        hash === 'login'
+      ) {
         setIsAdminView(true);
         return;
       }
@@ -824,6 +845,15 @@ export default function App() {
 
       {/* Main Mode Routing */}
       {isAdminView ? (
+        !isAdminAuthenticated ? (
+          <AdminLogin
+            onLoginSuccess={() => setIsAdminAuthenticated(true)}
+            onBackToStore={() => {
+              setIsAdminView(false);
+              window.location.hash = `/producto/${activeProduct.slug}`;
+            }}
+          />
+        ) : (
         <AdminDashboard
           products={products}
           orders={orders}
@@ -843,10 +873,12 @@ export default function App() {
           onResetDefaults={handleResetDefaults}
           onCloseAdmin={() => setIsAdminView(false)}
         />
+        )
       ) : paymentStatusView === 'rejected' ? (
         /* DEDICATED REJECTED PAYMENT PAGE */
         <div>
-          <Header
+          {isAdminAuthenticated && (
+            <Header
             currentProduct={activeProduct}
             allProducts={products}
             onSelectProduct={handleSelectProduct}
@@ -857,6 +889,7 @@ export default function App() {
             onOpenBlog={handleOpenBlogIndex}
             isBlogView={false}
           />
+          )}
           <PaymentRejectedPage
             order={completedOrder}
             transactionData={paymentStatusDetails}
@@ -871,17 +904,20 @@ export default function App() {
               window.location.hash = `/producto/${activeProduct.slug}`;
             }}
           />
-          <Footer
+          {isAdminAuthenticated && (
+            <Footer
             products={products}
             onSelectProduct={handleSelectProduct}
             onOpenAdmin={() => setIsAdminView(true)}
             onOpenBlog={handleOpenBlogIndex}
           />
+          )}
         </div>
       ) : paymentStatusView === 'pending' ? (
         /* DEDICATED PENDING PAYMENT PAGE */
         <div>
-          <Header
+          {isAdminAuthenticated && (
+            <Header
             currentProduct={activeProduct}
             allProducts={products}
             onSelectProduct={handleSelectProduct}
@@ -892,6 +928,7 @@ export default function App() {
             onOpenBlog={handleOpenBlogIndex}
             isBlogView={false}
           />
+          )}
           <PaymentPendingPage
             order={completedOrder}
             transactionData={paymentStatusDetails}
@@ -901,17 +938,20 @@ export default function App() {
               window.location.hash = `/producto/${activeProduct.slug}`;
             }}
           />
-          <Footer
+          {isAdminAuthenticated && (
+            <Footer
             products={products}
             onSelectProduct={handleSelectProduct}
             onOpenAdmin={() => setIsAdminView(true)}
             onOpenBlog={handleOpenBlogIndex}
           />
+          )}
         </div>
       ) : completedOrder ? (
         /* DEDICATED THANK YOU PAGE AFTER CHECKOUT */
         <div>
-          <Header
+          {isAdminAuthenticated && (
+            <Header
             currentProduct={activeProduct}
             allProducts={products}
             onSelectProduct={handleSelectProduct}
@@ -922,6 +962,7 @@ export default function App() {
             onOpenBlog={handleOpenBlogIndex}
             isBlogView={false}
           />
+          )}
           <ThankYouPage
             order={completedOrder}
             onBackToStore={() => {
@@ -930,17 +971,20 @@ export default function App() {
               window.location.hash = `/producto/${activeProduct.slug}`;
             }}
           />
-          <Footer
+          {isAdminAuthenticated && (
+            <Footer
             products={products}
             onSelectProduct={handleSelectProduct}
             onOpenAdmin={() => setIsAdminView(true)}
             onOpenBlog={handleOpenBlogIndex}
           />
+          )}
         </div>
       ) : currentView === 'blog_post' && selectedBlogPost ? (
         /* DEDICATED BLOG POST ARTICLE VIEW */
         <div className="flex flex-col min-h-screen">
-          <Header
+          {isAdminAuthenticated && (
+            <Header
             currentProduct={activeProduct}
             allProducts={products}
             onSelectProduct={handleSelectProduct}
@@ -951,6 +995,7 @@ export default function App() {
             onOpenBlog={handleOpenBlogIndex}
             isBlogView={true}
           />
+          )}
           <div className="flex-1">
             <BlogPostView
               post={selectedBlogPost}
@@ -961,17 +1006,20 @@ export default function App() {
               onBackToBlog={handleOpenBlogIndex}
             />
           </div>
-          <Footer
+          {isAdminAuthenticated && (
+            <Footer
             products={products}
             onSelectProduct={handleSelectProduct}
             onOpenAdmin={() => setIsAdminView(true)}
             onOpenBlog={handleOpenBlogIndex}
           />
+          )}
         </div>
       ) : currentView === 'blog_index' ? (
         /* DEDICATED BLOG ARTICLES DIRECTORY */
         <div className="flex flex-col min-h-screen">
-          <Header
+          {isAdminAuthenticated && (
+            <Header
             currentProduct={activeProduct}
             allProducts={products}
             onSelectProduct={handleSelectProduct}
@@ -982,6 +1030,7 @@ export default function App() {
             onOpenBlog={handleOpenBlogIndex}
             isBlogView={true}
           />
+          )}
           <div className="flex-1">
             <BlogIndexPage
               posts={blogPosts}
@@ -991,12 +1040,14 @@ export default function App() {
               onBackToShop={() => setCurrentView('product')}
             />
           </div>
-          <Footer
+          {isAdminAuthenticated && (
+            <Footer
             products={products}
             onSelectProduct={handleSelectProduct}
             onOpenAdmin={() => setIsAdminView(true)}
             onOpenBlog={handleOpenBlogIndex}
           />
+          )}
         </div>
       ) : (
         /* STANDARD DEDICATED PRODUCT LANDING STOREFRONT */
@@ -1011,7 +1062,8 @@ export default function App() {
           </div>
 
           {/* Navigation Header strictly following 3-Zone Top Bar Contract */}
-          <Header
+          {isAdminAuthenticated && (
+            <Header
             currentProduct={activeProduct}
             allProducts={products}
             onSelectProduct={handleSelectProduct}
@@ -1022,6 +1074,7 @@ export default function App() {
             onOpenBlog={handleOpenBlogIndex}
             isBlogView={false}
           />
+          )}
 
           {/* Standalone Product Sales Landing Page */}
           <div className="flex-1">
@@ -1043,12 +1096,14 @@ export default function App() {
           </div>
 
           {/* Global Footer */}
-          <Footer
+          {isAdminAuthenticated && (
+            <Footer
             products={products}
             onSelectProduct={handleSelectProduct}
             onOpenAdmin={() => setIsAdminView(true)}
             onOpenBlog={handleOpenBlogIndex}
           />
+          )}
         </div>
       )}
 
