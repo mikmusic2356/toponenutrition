@@ -21,6 +21,7 @@ import { PaymentRejectedPage } from './components/cart/PaymentRejectedPage';
 import { PaymentPendingPage } from './components/cart/PaymentPendingPage';
 import { BlogPostView } from './components/blog/BlogPostView';
 import { BlogIndexPage } from './components/blog/BlogIndexPage';
+import { PrivacyPolicyPage } from './components/legal/PrivacyPolicyPage';
 import { dbService } from './services/dbService';
 import { createSendingGuide } from './services/mipaqueteService';
 
@@ -186,7 +187,13 @@ export default function App() {
   });
 
   // View state: 'product' | 'blog_index' | 'blog_post'
-  const [currentView, setCurrentView] = useState<'product' | 'blog_index' | 'blog_post'>('product');
+  const [currentView, setCurrentView] = useState<'product' | 'blog_index' | 'blog_post' | 'privacy'>(() => {
+    const hash = window.location.hash.replace('#', '');
+    if (hash === '/politica-de-privacidad' || hash === 'politica-de-privacidad' || hash === '/privacy') {
+      return 'privacy';
+    }
+    return 'product';
+  });
   const [selectedBlogPost, setSelectedBlogPost] = useState<BlogPost | null>(null);
 
   // Cart state
@@ -320,6 +327,13 @@ export default function App() {
       const orderIdParam = search.get('order_id');
 
       // Check URL hash for process steps
+      if (hash === '/politica-de-privacidad' || hash === 'politica-de-privacidad' || hash === '/privacy') {
+        setIsAdminView(false);
+        setPaymentStatusView('idle');
+        setCompletedOrder(null);
+        setCurrentView('privacy');
+        return;
+      }
       if (hash.startsWith('/gracias') || hash.startsWith('gracias') || hash.startsWith('/pedido-confirmado')) {
         const hashOrderId = hash.split('/')[2];
         const foundOrder = orders.find((o) => o.id === hashOrderId) || orders[0] || completedOrder;
@@ -980,6 +994,13 @@ export default function App() {
           />
           )}
         </div>
+      ) : currentView === 'privacy' ? (
+        <PrivacyPolicyPage
+          onBackToStore={() => {
+            setCurrentView('product');
+            window.location.hash = `/producto/${activeProduct.slug}`;
+          }}
+        />
       ) : currentView === 'blog_post' && selectedBlogPost ? (
         /* DEDICATED BLOG POST ARTICLE VIEW */
         <div className="flex flex-col min-h-screen">
