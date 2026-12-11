@@ -22,6 +22,8 @@ import { PaymentPendingPage } from './components/cart/PaymentPendingPage';
 import { BlogPostView } from './components/blog/BlogPostView';
 import { BlogIndexPage } from './components/blog/BlogIndexPage';
 import { PrivacyPolicyPage } from './components/legal/PrivacyPolicyPage';
+import { TermsOfServicePage } from './components/legal/TermsOfServicePage';
+import { DataDeletionPage } from './components/legal/DataDeletionPage';
 import { dbService } from './services/dbService';
 import { createSendingGuide } from './services/mipaqueteService';
 
@@ -187,10 +189,16 @@ export default function App() {
   });
 
   // View state: 'product' | 'blog_index' | 'blog_post'
-  const [currentView, setCurrentView] = useState<'product' | 'blog_index' | 'blog_post' | 'privacy'>(() => {
+  const [currentView, setCurrentView] = useState<'product' | 'blog_index' | 'blog_post' | 'privacy' | 'terms' | 'data_deletion'>(() => {
     const hash = window.location.hash.replace('#', '');
     if (hash === '/politica-de-privacidad' || hash === 'politica-de-privacidad' || hash === '/privacy') {
       return 'privacy';
+    }
+    if (hash === '/condiciones-del-servicio' || hash === 'condiciones-del-servicio' || hash === '/terms') {
+      return 'terms';
+    }
+    if (hash === '/eliminacion-de-datos' || hash === 'eliminacion-de-datos' || hash === '/data-deletion') {
+      return 'data_deletion';
     }
     return 'product';
   });
@@ -332,6 +340,20 @@ export default function App() {
         setPaymentStatusView('idle');
         setCompletedOrder(null);
         setCurrentView('privacy');
+        return;
+      }
+      if (hash === '/condiciones-del-servicio' || hash === 'condiciones-del-servicio' || hash === '/terms') {
+        setIsAdminView(false);
+        setPaymentStatusView('idle');
+        setCompletedOrder(null);
+        setCurrentView('terms');
+        return;
+      }
+      if (hash === '/eliminacion-de-datos' || hash === 'eliminacion-de-datos' || hash === '/data-deletion') {
+        setIsAdminView(false);
+        setPaymentStatusView('idle');
+        setCompletedOrder(null);
+        setCurrentView('data_deletion');
         return;
       }
       if (hash.startsWith('/gracias') || hash.startsWith('gracias') || hash.startsWith('/pedido-confirmado')) {
@@ -996,6 +1018,20 @@ export default function App() {
         </div>
       ) : currentView === 'privacy' ? (
         <PrivacyPolicyPage
+          onBackToStore={() => {
+            setCurrentView('product');
+            window.location.hash = `/producto/${activeProduct.slug}`;
+          }}
+        />
+      ) : currentView === 'terms' ? (
+        <TermsOfServicePage
+          onBackToStore={() => {
+            setCurrentView('product');
+            window.location.hash = `/producto/${activeProduct.slug}`;
+          }}
+        />
+      ) : currentView === 'data_deletion' ? (
+        <DataDeletionPage
           onBackToStore={() => {
             setCurrentView('product');
             window.location.hash = `/producto/${activeProduct.slug}`;
