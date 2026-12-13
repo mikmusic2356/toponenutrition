@@ -592,40 +592,29 @@ export const TankLandingPage: React.FC<TankLandingPageProps> = ({
             Conoce el espíritu, la disciplina y el nivel científico detrás de <strong className="text-white">TOP ONE™ Nutrition</strong>. Una marca forjada para atletas que no se conforman con menos.
           </p>
 
-          {/* Tarjeta de Acceso a Video Externo en Instagram */}
-          <div className="relative rounded-3xl overflow-hidden border-2 border-[#9af91e]/40 bg-neutral-950 shadow-[0_0_50px_rgba(154,249,30,0.15)] group max-w-2xl mx-auto p-4 sm:p-6 text-center">
-            <div className="relative aspect-video rounded-2xl overflow-hidden border border-neutral-800 bg-neutral-900 flex flex-col items-center justify-center group-hover:border-[#9af91e]/50 transition-all">
-              <img
-                src="/images/landing/banner-horizontal.jpg"
-                alt="Reel Oficial TOP ONE TANK en Instagram"
-                className="absolute inset-0 w-full h-full object-cover opacity-40 group-hover:opacity-50 group-hover:scale-105 transition-all duration-500"
+          {/* Reproductor Vertical de Reel Oficial (Autoplay + Loop + Muted inicial + Botón de Bocina) */}
+          <div className="relative rounded-3xl overflow-hidden border-2 border-[#9af91e]/40 bg-neutral-950 shadow-[0_0_50px_rgba(154,249,30,0.15)] max-w-[360px] mx-auto p-3 text-center">
+            <div className="relative aspect-[9/16] rounded-2xl overflow-hidden border border-neutral-800 bg-black">
+              <video
+                src="/videos/topone-brand-video.mp4"
+                autoPlay
+                loop
+                muted={mutedVideos[0] ?? true}
+                playsInline
+                className="w-full h-full object-cover"
               />
-              <div className="relative z-10 flex flex-col items-center justify-center p-6 text-center">
-                <a
-                  href="https://www.instagram.com/reel/CzEmChCup6u/"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="w-16 h-16 sm:w-20 sm:h-20 rounded-full bg-gradient-to-tr from-[#f09433] via-[#e6683c] to-[#bc1888] text-white flex items-center justify-center shadow-2xl hover:scale-110 active:scale-95 transition-transform mb-4 cursor-pointer"
-                  aria-label="Ver video en Instagram"
-                >
-                  <Play className="w-8 h-8 sm:w-10 sm:h-10 fill-white translate-x-0.5" />
-                </a>
-
-                <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-neutral-950/80 border border-neutral-700 text-xs text-white mb-2 backdrop-blur-sm">
-                  <Instagram className="w-3.5 h-3.5 text-pink-500" />
-                  <span>Ver en Instagram Reels</span>
-                </div>
-
-                <a
-                  href="https://www.instagram.com/reel/CzEmChCup6u/"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 text-sm sm:text-base font-bold text-white hover:text-[#9af91e] transition-colors"
-                >
-                  <span>Ver experiencia táctica oficial</span>
-                  <ExternalLink className="w-4 h-4 text-[#9af91e]" />
-                </a>
-              </div>
+              <button
+                type="button"
+                onClick={() => toggleVideoMute(0)}
+                aria-label={mutedVideos[0] ?? true ? 'Activar sonido' : 'Silenciar'}
+                className="absolute bottom-3 right-3 z-10 w-10 h-10 rounded-full bg-black/75 hover:bg-[#9af91e] text-white hover:text-black border border-white/20 flex items-center justify-center transition-all cursor-pointer shadow-lg"
+              >
+                {mutedVideos[0] ?? true ? (
+                  <VolumeX className="w-5 h-5" />
+                ) : (
+                  <Volume2 className="w-5 h-5" />
+                )}
+              </button>
             </div>
           </div>
 
