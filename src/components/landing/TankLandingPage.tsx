@@ -221,43 +221,55 @@ export const TankLandingPage: React.FC<TankLandingPageProps> = ({
     setReviewIndex((prev) => (prev === customerReviews.length - 1 ? 0 : prev + 1));
   };
 
-  // SECTION 9: Video items
+  // SECTION 9: Video items (Instagram Reels / Posts oficiales)
   const [videoCards] = useState([
     {
       id: 1,
       handle: 'toponenutrition',
-      location: 'Base de Operaciones',
-      badge: 'Ver perfil',
-      profileUrl: 'https://www.toponenutrition.com',
-      title: 'TANK STRONGER MASS GAINER: Quinoa + Whey en Superávit',
-      videoUrl: 'https://www.youtube.com/embed/dQw4w9WgXcQ?autoplay=1',
+      location: 'Presentación Oficial',
+      badge: 'Principal',
+      profileUrl: 'https://www.instagram.com/p/CHY9PsgFzgt/',
+      title: 'TANK STRONGER MASS GAINER: Presentación Oficial',
+      videoUrl: 'https://www.instagram.com/p/CHY9PsgFzgt/embed/?autoplay=1&muted=1',
       poster: '/images/landing/tank-hombre-manos.png',
-      caption: 'Cómo tomar TANK para ganar masa muscular limpia',
+      caption: 'Presentación oficial de TANK Stronger Mass Gainer',
       followers: 'Top One Élite'
     },
     {
       id: 2,
       handle: 'toponenutrition',
-      location: 'Laboratorio Táctico',
-      badge: 'Ver perfil',
-      profileUrl: 'https://www.toponenutrition.com',
-      title: 'Línea Versátil TOP ONE: Fuerza & Rendimiento',
-      videoUrl: '',
+      location: 'Nutrición Táctica',
+      badge: 'Ver en IG',
+      profileUrl: 'https://www.instagram.com/p/CzEmChCup6u/',
+      title: 'Alimentos que deberíamos temer',
+      videoUrl: 'https://www.instagram.com/p/CzEmChCup6u/embed/?autoplay=1&muted=1',
       poster: '/images/landing/tank-proteinas-versatiles.png',
-      caption: 'Fórmulas hipercalóricas y aisladas de alto nivel',
-      followers: ''
+      caption: '¿Qué alimentos deberíamos evitar en nuestra dieta?',
+      followers: 'Tips Nutrición'
     },
     {
       id: 3,
       handle: 'toponenutrition',
-      location: 'Colombia',
-      badge: 'Ver perfil',
-      profileUrl: 'https://www.toponenutrition.com',
-      title: 'Packs y Combos Tácticos de Volumen',
-      videoUrl: '',
+      location: 'Modo de Uso',
+      badge: 'Ver en IG',
+      profileUrl: 'https://www.instagram.com/p/CepJZEjsYKJ/?img_index=4',
+      title: '¿Un scoop o un servicio?',
+      videoUrl: 'https://www.instagram.com/p/CepJZEjsYKJ/embed/?autoplay=1&muted=1',
       poster: '/images/landing/tank-promo-packs.png',
-      caption: 'Presentaciones 3lbs, 7lbs y Caja Batallón 11lbs',
-      followers: 'Comunidad Kombat'
+      caption: 'Aprende la diferencia entre un scoop y un servicio real',
+      followers: 'Guía Práctica'
+    },
+    {
+      id: 4,
+      handle: 'toponenutrition',
+      location: 'Alianzas B2B',
+      badge: 'Empresas',
+      profileUrl: 'https://www.instagram.com/p/CPGRPZWLKqB/',
+      title: 'Buscamos Distribuidores Oficiales',
+      videoUrl: 'https://www.instagram.com/p/CPGRPZWLKqB/embed/?autoplay=1&muted=1',
+      poster: '/images/landing/tank-promo-packs.png',
+      caption: 'Especial para empresas que quieran distribuir TopOne',
+      followers: 'Distribuidores'
     }
   ]);
 
@@ -1277,7 +1289,7 @@ export const TankLandingPage: React.FC<TankLandingPageProps> = ({
           </div>
 
           {/* Video Cards Grid */}
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 max-w-5xl mx-auto mb-10">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 max-w-7xl mx-auto mb-10">
             {videoCards.map((card) => (
               <div
                 key={card.id}
@@ -1309,30 +1321,16 @@ export const TankLandingPage: React.FC<TankLandingPageProps> = ({
                   </a>
                 </div>
 
-                {/* Video / Poster Container */}
+                {/* Video Embed Container (Instagram nativo con bocina para activar sonido) */}
                 <div className="relative aspect-[4/5] bg-neutral-900 flex items-center justify-center overflow-hidden">
-                  <img
-                    src={card.poster}
-                    alt={card.title}
-                    className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+                  <iframe
+                    src={card.videoUrl}
+                    title={card.title}
+                    className="w-full h-full border-0"
+                    allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share"
+                    allowFullScreen
+                    loading="lazy"
                   />
-
-                  {/* Play Button Overlay */}
-                  <button
-                    onClick={() => {
-                      if (card.videoUrl) {
-                        setActiveVideoModal(card.videoUrl);
-                      } else {
-                        setActiveVideoModal('https://www.youtube.com/embed/dQw4w9WgXcQ?autoplay=1');
-                      }
-                    }}
-                    aria-label={`Reproducir video de ${card.title}`}
-                    className="absolute inset-0 flex items-center justify-center bg-black/40 group-hover:bg-black/20 transition-all cursor-pointer"
-                  >
-                    <div className="w-14 h-14 rounded-full bg-[#9af91e] text-black flex items-center justify-center shadow-xl group-hover:scale-110 transition-transform">
-                      <Play className="w-7 h-7 fill-current ml-1" />
-                    </div>
-                  </button>
                 </div>
 
                 {/* Footer de la tarjeta con link directo */}
