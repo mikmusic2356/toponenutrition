@@ -1319,7 +1319,7 @@ export const TankLandingPage: React.FC<TankLandingPageProps> = ({
       {/* ======================================================== */}
       {/* SECCIÓN 9: VIDEOS Y EXPERIENCIAS CON ENLACES             */}
       {/* ======================================================== */}
-      <section className="py-16 md:py-24 bg-[#070707] relative border-t border-neutral-900/80">
+      <section className="hidden md:block py-16 md:py-24 bg-[#070707] relative border-t border-neutral-900/80">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
           
           <div className="text-center mb-12">
