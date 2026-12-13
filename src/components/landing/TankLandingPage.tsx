@@ -1428,6 +1428,20 @@ export const TankLandingPage: React.FC<TankLandingPageProps> = ({
       )}
 
       {/* ======================================================== */}
+      {/* BANNER TRANSVERSAL PRE-PLANES (ancho completo + móvil)    */}
+      {/* ======================================================== */}
+      <section className="relative w-full overflow-hidden bg-black">
+        <picture onClick={scrollToPlans} className="block w-full cursor-pointer">
+          <source media="(max-width: 639px)" srcSet="/images/landing/tank-banner-pre-planes-movil.jpg" />
+          <img
+            src="/images/landing/tank-banner-pre-planes.jpg"
+            alt="TANK Stronger Mass Gainer - Presentaciones Oficiales"
+            className="w-full h-auto object-cover block"
+          />
+        </picture>
+      </section>
+
+      {/* ======================================================== */}
       {/* SECCIÓN 10: PLANES Y PRESENTACIONES TANK (3 PRESENTACIONES) */}
       {/* ======================================================== */}
       <section id="seccion-planes-combos" className="py-20 md:py-28 bg-[#070707] relative border-t border-neutral-900/80">
