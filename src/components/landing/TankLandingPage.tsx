@@ -1340,12 +1340,13 @@ export const TankLandingPage: React.FC<TankLandingPageProps> = ({
                   </a>
                 </div>
 
-                {/* Video Embed Container (Instagram nativo con bocina para activar sonido) */}
-                <div className="relative aspect-[4/5] bg-neutral-900 flex items-center justify-center overflow-hidden">
+                {/* Video Embed Container (Instagram nativo sin scrollbars) */}
+                <div className="relative w-full h-[520px] bg-white overflow-hidden">
                   <iframe
                     src={card.videoUrl}
                     title={card.title}
-                    className="w-full h-full border-0"
+                    scrolling="no"
+                    className="w-full h-full border-0 block"
                     allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share"
                     allowFullScreen
                     loading="lazy"
