@@ -13,6 +13,8 @@ import {
   ArrowRight,
   MessageCircle,
   Play,
+  Volume2,
+  VolumeX,
   Instagram,
   Star,
   ExternalLink,
@@ -221,7 +223,21 @@ export const TankLandingPage: React.FC<TankLandingPageProps> = ({
     setReviewIndex((prev) => (prev === customerReviews.length - 1 ? 0 : prev + 1));
   };
 
-  // SECTION 9: Video items (Instagram Reels / Posts oficiales)
+  // SECTION 9: Video items (Reproducción automática en bucle sin sonido inicial + botón de bocina)
+  const [mutedVideos, setMutedVideos] = useState<Record<number, boolean>>({
+    1: true,
+    2: true,
+    3: true,
+    4: true,
+  });
+
+  const toggleVideoMute = (id: number) => {
+    setMutedVideos((prev) => ({
+      ...prev,
+      [id]: !(prev[id] ?? true),
+    }));
+  };
+
   const [videoCards] = useState([
     {
       id: 1,
@@ -230,7 +246,7 @@ export const TankLandingPage: React.FC<TankLandingPageProps> = ({
       badge: 'Principal',
       profileUrl: 'https://www.instagram.com/p/CHY9PsgFzgt/',
       title: 'TANK STRONGER MASS GAINER: Presentación Oficial',
-      videoUrl: 'https://www.instagram.com/p/CHY9PsgFzgt/embed/?autoplay=1&muted=1',
+      localVideo: '/videos/tank-presentacion.mp4',
       poster: '/images/landing/tank-hombre-manos.png',
       caption: 'Presentación oficial de TANK Stronger Mass Gainer',
       followers: 'Top One Élite'
@@ -242,7 +258,7 @@ export const TankLandingPage: React.FC<TankLandingPageProps> = ({
       badge: 'Ver en IG',
       profileUrl: 'https://www.instagram.com/p/CzEmChCup6u/',
       title: 'Alimentos que deberíamos temer',
-      videoUrl: 'https://www.instagram.com/p/CzEmChCup6u/embed/?autoplay=1&muted=1',
+      localVideo: '/videos/alimentos-temer.mp4',
       poster: '/images/landing/tank-proteinas-versatiles.png',
       caption: '¿Qué alimentos deberíamos evitar en nuestra dieta?',
       followers: 'Tips Nutrición'
@@ -254,7 +270,7 @@ export const TankLandingPage: React.FC<TankLandingPageProps> = ({
       badge: 'Ver en IG',
       profileUrl: 'https://www.instagram.com/p/CepJZEjsYKJ/?img_index=4',
       title: '¿Un scoop o un servicio?',
-      videoUrl: 'https://www.instagram.com/p/CepJZEjsYKJ/embed/?autoplay=1&muted=1',
+      localVideo: '/videos/scoop-servicio.mp4',
       poster: '/images/landing/tank-promo-packs.png',
       caption: 'Aprende la diferencia entre un scoop y un servicio real',
       followers: 'Guía Práctica'
@@ -266,7 +282,7 @@ export const TankLandingPage: React.FC<TankLandingPageProps> = ({
       badge: 'Empresas',
       profileUrl: 'https://www.instagram.com/p/CPGRPZWLKqB/',
       title: 'Buscamos Distribuidores Oficiales',
-      videoUrl: 'https://www.instagram.com/p/CPGRPZWLKqB/embed/?autoplay=1&muted=1',
+      localVideo: '/videos/buscamos-distribuidores.mp4',
       poster: '/images/landing/tank-promo-packs.png',
       caption: 'Especial para empresas que quieran distribuir TopOne',
       followers: 'Distribuidores'
@@ -1340,17 +1356,36 @@ export const TankLandingPage: React.FC<TankLandingPageProps> = ({
                   </a>
                 </div>
 
-                {/* Video Embed Container (Instagram nativo centrado a 326px) */}
-                <div className="relative w-full h-[480px] bg-white flex items-center justify-center overflow-hidden">
-                  <iframe
-                    src={card.videoUrl}
-                    title={card.title}
-                    scrolling="no"
-                    className="w-[326px] h-[480px] border-0 shrink-0 block"
-                    allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share"
-                    allowFullScreen
-                    loading="lazy"
+                {/* Video Container (HTML5 Autoplay + Loop + Muted inicial + Botón de Bocina) */}
+                <div className="relative aspect-[9/14] w-full bg-neutral-900 overflow-hidden">
+                  <video
+                    src={card.localVideo}
+                    poster={card.poster}
+                    autoPlay
+                    loop
+                    muted={mutedVideos[card.id] ?? true}
+                    playsInline
+                    className="w-full h-full object-cover"
                   />
+
+                  {/* Título superpuesto sutil */}
+                  <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/90 via-black/40 to-transparent p-4 pt-10 pointer-events-none">
+                    <p className="text-xs font-bold text-white leading-snug">{card.title}</p>
+                  </div>
+
+                  {/* Botón de Bocina (Silenciar / Activar sonido) */}
+                  <button
+                    type="button"
+                    onClick={() => toggleVideoMute(card.id)}
+                    aria-label={mutedVideos[card.id] ?? true ? 'Activar sonido' : 'Silenciar'}
+                    className="absolute bottom-3 right-3 z-10 w-9 h-9 rounded-full bg-black/75 hover:bg-[#9af91e] text-white hover:text-black border border-white/20 flex items-center justify-center transition-all cursor-pointer shadow-lg"
+                  >
+                    {mutedVideos[card.id] ?? true ? (
+                      <VolumeX className="w-4 h-4" />
+                    ) : (
+                      <Volume2 className="w-4 h-4" />
+                    )}
+                  </button>
                 </div>
 
                 {/* Footer de la tarjeta con link directo */}
