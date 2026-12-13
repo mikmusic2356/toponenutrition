@@ -402,12 +402,14 @@ export const TankLandingPage: React.FC<TankLandingPageProps> = ({
             animation: tankBannerFadeIn 1.4s ease-out forwards;
           }
         `}</style>
-        <img
-          src="/images/landing/tank-banner-cinematico.jpg"
-          alt="TANK Stronger Mass Gainer - Banner Cinematográfico"
-          onClick={scrollToPlans}
-          className="w-full h-full object-cover object-center animate-tank-banner-fade cursor-pointer"
-        />
+        <picture onClick={scrollToPlans} className="block w-full h-full cursor-pointer">
+          <source media="(max-width: 639px)" srcSet="/images/landing/tank-banner-movil.jpg" />
+          <img
+            src="/images/landing/tank-banner-cinematico.jpg"
+            alt="TANK Stronger Mass Gainer - Banner Cinematográfico"
+            className="w-full h-full object-cover object-center animate-tank-banner-fade"
+          />
+        </picture>
         <div className="pointer-events-none absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-[#070707] to-transparent" />
       </section>
 
