@@ -566,8 +566,8 @@ export const TankLandingPage: React.FC<TankLandingPageProps> = ({
         <div className="max-w-5xl mx-auto px-4 py-6 sm:py-8">
           <div className="rounded-2xl sm:rounded-3xl overflow-hidden border border-neutral-800 relative shadow-2xl bg-black flex items-center justify-center">
             <img
-              src="/images/landing/banner-horizontal.jpg"
-              alt="TOP ONE TANK Mass Gainer Banner Horizontal"
+              src="/images/landing/tank-banner-fuentes-proteina.jpg"
+              alt="TOP ONE TANK Mass Gainer Fuentes de Proteína"
               className="w-full h-auto object-contain block"
             />
           </div>
