@@ -317,9 +317,14 @@ export const TankLandingPage: React.FC<TankLandingPageProps> = ({
   ];
 
   const scrollToPlans = () => {
+    const target3lb = document.getElementById('plan-card-tank_3lbs');
+    if (target3lb) {
+      target3lb.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      return;
+    }
     const el = document.getElementById('seccion-planes-combos');
     if (el) {
-      el.scrollIntoView({ behavior: 'smooth' });
+      el.scrollIntoView({ behavior: 'smooth', block: 'start' });
     }
   };
 
@@ -380,12 +385,16 @@ export const TankLandingPage: React.FC<TankLandingPageProps> = ({
               {/* Resplandor verde lima / rojo detrás */}
               <div className="absolute -inset-4 bg-[#9af91e]/20 rounded-3xl blur-3xl pointer-events-none transition-all group-hover:bg-[#9af91e]/30" />
               
-              <div className="relative rounded-2xl overflow-hidden border border-neutral-800 bg-neutral-950/80 shadow-2xl p-4 sm:p-6">
+              <div
+                onClick={scrollToPlans}
+                className="relative rounded-2xl overflow-hidden border border-neutral-800 bg-neutral-950/80 shadow-2xl p-4 sm:p-6 cursor-pointer"
+                title="Clic para ir a comprar"
+              >
                 <img
                   src={currentFlavorImage}
                   alt={`TANK Stronger Mass Gainer Top One - ${selectedFlavor}`}
                   key={selectedFlavor}
-                  className="w-full h-auto object-contain img-subtle-motion drop-shadow-[0_15px_30px_rgba(154,249,30,0.2)] transition-all duration-500"
+                  className="w-full h-auto object-contain img-subtle-motion drop-shadow-[0_15px_30px_rgba(154,249,30,0.2)] transition-all duration-500 group-hover:scale-[1.02]"
                 />
 
                 {/* Badge flotante de Superávit */}
@@ -399,6 +408,16 @@ export const TankLandingPage: React.FC<TankLandingPageProps> = ({
                   </span>
                 </div>
               </div>
+
+              {/* Botón llamativo COMPRAR AHORA justo debajo de la imagen principal */}
+              <button
+                type="button"
+                onClick={scrollToPlans}
+                className="btn-magic-glow mt-4 w-full py-4 px-6 rounded-2xl bg-gradient-to-r from-[#9af91e] via-[#a8ff2e] to-[#80d80f] hover:from-[#a8ff2e] hover:to-[#9af91e] text-neutral-950 font-black text-base uppercase tracking-wider shadow-[0_0_30px_rgba(154,249,30,0.45)] hover:scale-[1.02] active:scale-[0.98] transition-all cursor-pointer flex items-center justify-center gap-2.5"
+              >
+                <span>COMPRAR AHORA</span>
+                <ArrowRight className="w-5 h-5 stroke-[3]" />
+              </button>
             </div>
           </div>
 
@@ -1437,6 +1456,7 @@ export const TankLandingPage: React.FC<TankLandingPageProps> = ({
               return (
                 <div
                   key={plan.id}
+                  id={`plan-card-${plan.id}`}
                   className={`relative rounded-3xl flex flex-col justify-between p-6 sm:p-8 transition-all duration-300 ${
                     plan.isBestOption
                       ? 'bg-neutral-950 border-2 border-[#9af91e] shadow-[0_0_35px_rgba(154,249,30,0.25)] md:-translate-y-2'
@@ -1457,13 +1477,17 @@ export const TankLandingPage: React.FC<TankLandingPageProps> = ({
                     </div>
                   )}
 
-                  {/* Imagen de la Presentación */}
-                  <div className="w-full flex items-center justify-center my-4 min-h-[170px]">
+                  {/* Imagen de la Presentación (clic agrega al carrito) */}
+                  <div
+                    onClick={() => handleSelectPlanAndBuy(plan)}
+                    title={`Clic para comprar ${plan.name}`}
+                    className="w-full flex items-center justify-center my-4 min-h-[170px] cursor-pointer group"
+                  >
                     <img
                       src={getProductImage(selectedFlavor, plan.sizeKey)}
                       alt={`${plan.name} - ${selectedFlavor}`}
                       key={`${plan.id}-${selectedFlavor}`}
-                      className="max-h-40 w-auto object-contain drop-shadow-[0_10px_20px_rgba(0,0,0,0.7)] transition-all duration-300"
+                      className="max-h-40 w-auto object-contain drop-shadow-[0_10px_20px_rgba(0,0,0,0.7)] transition-all duration-300 group-hover:scale-105"
                     />
                   </div>
 
