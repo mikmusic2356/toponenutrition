@@ -246,7 +246,7 @@ export const TankLandingPage: React.FC<TankLandingPageProps> = ({
       badge: 'Principal',
       profileUrl: 'https://www.instagram.com/p/CHY9PsgFzgt/',
       title: 'TANK STRONGER MASS GAINER: Presentación Oficial',
-      localVideo: '/videos/topone-brand-video.mp4',
+      videoUrl: 'https://www.instagram.com/p/CHY9PsgFzgt/embed/',
       poster: '/images/landing/tank-hombre-manos.png',
       caption: 'Presentación oficial de TANK Stronger Mass Gainer',
       followers: 'Top One Élite'
@@ -258,7 +258,7 @@ export const TankLandingPage: React.FC<TankLandingPageProps> = ({
       badge: 'Ver en IG',
       profileUrl: 'https://www.instagram.com/p/CzEmChCup6u/',
       title: 'Alimentos que deberíamos temer',
-      localVideo: '/videos/topone-brand-video.mp4',
+      videoUrl: 'https://www.instagram.com/p/CzEmChCup6u/embed/',
       poster: '/images/landing/tank-proteinas-versatiles.png',
       caption: '¿Qué alimentos deberíamos evitar en nuestra dieta?',
       followers: 'Tips Nutrición'
@@ -270,7 +270,7 @@ export const TankLandingPage: React.FC<TankLandingPageProps> = ({
       badge: 'Ver en IG',
       profileUrl: 'https://www.instagram.com/p/CepJZEjsYKJ/?img_index=4',
       title: '¿Un scoop o un servicio?',
-      localVideo: '/videos/topone-brand-video.mp4',
+      videoUrl: 'https://www.instagram.com/p/CepJZEjsYKJ/embed/',
       poster: '/images/landing/tank-promo-packs.png',
       caption: 'Aprende la diferencia entre un scoop y un servicio real',
       followers: 'Guía Práctica'
@@ -282,7 +282,7 @@ export const TankLandingPage: React.FC<TankLandingPageProps> = ({
       badge: 'Empresas',
       profileUrl: 'https://www.instagram.com/p/CPGRPZWLKqB/',
       title: 'Buscamos Distribuidores Oficiales',
-      localVideo: '/videos/topone-brand-video.mp4',
+      videoUrl: 'https://www.instagram.com/p/CPGRPZWLKqB/embed/',
       poster: '/images/landing/tank-promo-packs.png',
       caption: 'Especial para empresas que quieran distribuir TopOne',
       followers: 'Distribuidores'
@@ -1368,36 +1368,17 @@ export const TankLandingPage: React.FC<TankLandingPageProps> = ({
                   </a>
                 </div>
 
-                {/* Video Container (HTML5 Autoplay + Loop + Muted inicial + Botón de Bocina) */}
-                <div className="relative aspect-[9/14] w-full bg-neutral-900 overflow-hidden">
-                  <video
-                    src={card.localVideo}
-                    poster={card.poster}
-                    autoPlay
-                    loop
-                    muted={mutedVideos[card.id] ?? true}
-                    playsInline
-                    className="w-full h-full object-cover"
+                {/* Video Embed Container (Instagram iframe) */}
+                <div className="relative w-full h-[460px] bg-white overflow-hidden">
+                  <iframe
+                    src={card.videoUrl}
+                    title={card.title}
+                    scrolling="no"
+                    className="w-full h-full border-0 block"
+                    allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share"
+                    allowFullScreen
+                    loading="lazy"
                   />
-
-                  {/* Título superpuesto sutil */}
-                  <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/90 via-black/40 to-transparent p-4 pt-10 pointer-events-none">
-                    <p className="text-xs font-bold text-white leading-snug">{card.title}</p>
-                  </div>
-
-                  {/* Botón de Bocina (Silenciar / Activar sonido) */}
-                  <button
-                    type="button"
-                    onClick={() => toggleVideoMute(card.id)}
-                    aria-label={mutedVideos[card.id] ?? true ? 'Activar sonido' : 'Silenciar'}
-                    className="absolute bottom-3 right-3 z-10 w-9 h-9 rounded-full bg-black/75 hover:bg-[#9af91e] text-white hover:text-black border border-white/20 flex items-center justify-center transition-all cursor-pointer shadow-lg"
-                  >
-                    {mutedVideos[card.id] ?? true ? (
-                      <VolumeX className="w-4 h-4" />
-                    ) : (
-                      <Volume2 className="w-4 h-4" />
-                    )}
-                  </button>
                 </div>
 
                 {/* Footer de la tarjeta con link directo */}
