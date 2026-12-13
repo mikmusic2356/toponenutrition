@@ -390,6 +390,28 @@ export const TankLandingPage: React.FC<TankLandingPageProps> = ({
       </div>
 
       {/* ======================================================== */}
+      {/* BANNER CINEMATOGRÁFICO FULLSCREEN CON FADE IN            */}
+      {/* ======================================================== */}
+      <section className="relative w-full h-[85vh] sm:h-screen overflow-hidden bg-black">
+        <style>{`
+          @keyframes tankBannerFadeIn {
+            0% { opacity: 0; transform: scale(1.04); }
+            100% { opacity: 1; transform: scale(1); }
+          }
+          .animate-tank-banner-fade {
+            animation: tankBannerFadeIn 1.4s ease-out forwards;
+          }
+        `}</style>
+        <img
+          src="/images/landing/tank-banner-cinematico.jpg"
+          alt="TANK Stronger Mass Gainer - Banner Cinematográfico"
+          onClick={scrollToPlans}
+          className="w-full h-full object-cover object-center animate-tank-banner-fade cursor-pointer"
+        />
+        <div className="pointer-events-none absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-[#070707] to-transparent" />
+      </section>
+
+      {/* ======================================================== */}
       {/* SECCIÓN 1: HERO PRINCIPAL (ADAPTADO A TANK)              */}
       {/* ======================================================== */}
       <section className="relative pt-12 pb-20 md:py-24 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto overflow-hidden">
