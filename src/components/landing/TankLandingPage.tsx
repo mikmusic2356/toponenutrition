@@ -1368,16 +1368,15 @@ export const TankLandingPage: React.FC<TankLandingPageProps> = ({
                   </a>
                 </div>
 
-                {/* Video Embed Container (Instagram iframe centrado a 326px para móvil y desktop) */}
-                <div className="relative w-full h-[460px] bg-white flex items-center justify-center overflow-hidden">
+                {/* Video Embed Container (Instagram iframe escalado para llenar el cuadro en móvil) */}
+                <div className="relative w-full h-[440px] sm:h-[460px] bg-white flex items-center justify-center overflow-hidden">
                   <iframe
                     src={card.videoUrl}
                     title={card.title}
                     scrolling="no"
-                    className="w-[326px] h-[460px] shrink-0 border-0 block"
+                    className="w-[380px] h-[520px] scale-[0.82] sm:scale-100 sm:w-full sm:h-[460px] shrink-0 border-0 block"
                     allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share"
                     allowFullScreen
-                    loading="lazy"
                   />
                 </div>
 
