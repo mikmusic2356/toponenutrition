@@ -246,7 +246,7 @@ export const TankLandingPage: React.FC<TankLandingPageProps> = ({
       badge: 'Principal',
       profileUrl: 'https://www.instagram.com/p/CHY9PsgFzgt/',
       title: 'TANK STRONGER MASS GAINER: Presentación Oficial',
-      localVideo: '/videos/tank-presentacion.mp4',
+      localVideo: '/videos/topone-brand-video.mp4',
       poster: '/images/landing/tank-hombre-manos.png',
       caption: 'Presentación oficial de TANK Stronger Mass Gainer',
       followers: 'Top One Élite'
@@ -258,7 +258,7 @@ export const TankLandingPage: React.FC<TankLandingPageProps> = ({
       badge: 'Ver en IG',
       profileUrl: 'https://www.instagram.com/p/CzEmChCup6u/',
       title: 'Alimentos que deberíamos temer',
-      localVideo: '/videos/alimentos-temer.mp4',
+      localVideo: '/videos/topone-brand-video.mp4',
       poster: '/images/landing/tank-proteinas-versatiles.png',
       caption: '¿Qué alimentos deberíamos evitar en nuestra dieta?',
       followers: 'Tips Nutrición'
@@ -270,7 +270,7 @@ export const TankLandingPage: React.FC<TankLandingPageProps> = ({
       badge: 'Ver en IG',
       profileUrl: 'https://www.instagram.com/p/CepJZEjsYKJ/?img_index=4',
       title: '¿Un scoop o un servicio?',
-      localVideo: '/videos/scoop-servicio.mp4',
+      localVideo: '/videos/topone-brand-video.mp4',
       poster: '/images/landing/tank-promo-packs.png',
       caption: 'Aprende la diferencia entre un scoop y un servicio real',
       followers: 'Guía Práctica'
@@ -282,7 +282,7 @@ export const TankLandingPage: React.FC<TankLandingPageProps> = ({
       badge: 'Empresas',
       profileUrl: 'https://www.instagram.com/p/CPGRPZWLKqB/',
       title: 'Buscamos Distribuidores Oficiales',
-      localVideo: '/videos/buscamos-distribuidores.mp4',
+      localVideo: '/videos/topone-brand-video.mp4',
       poster: '/images/landing/tank-promo-packs.png',
       caption: 'Especial para empresas que quieran distribuir TopOne',
       followers: 'Distribuidores'
