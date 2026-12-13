@@ -560,18 +560,17 @@ export const TankLandingPage: React.FC<TankLandingPageProps> = ({
       </section>
 
       {/* ======================================================== */}
-      {/* BANNER TRANSVERSAL DE APOYO (banner horizontal)          */}
+      {/* BANNER TRANSVERSAL DE APOYO (ancho completo)             */}
       {/* ======================================================== */}
-      <section className="relative w-full overflow-hidden border-y border-neutral-900 bg-neutral-950">
-        <div className="max-w-5xl mx-auto px-4 py-6 sm:py-8">
-          <div className="rounded-2xl sm:rounded-3xl overflow-hidden border border-neutral-800 relative shadow-2xl bg-black flex items-center justify-center">
-            <img
-              src="/images/landing/tank-banner-fuentes-proteina.jpg"
-              alt="TOP ONE TANK Mass Gainer Fuentes de Proteína"
-              className="w-full h-auto object-contain block"
-            />
-          </div>
-        </div>
+      <section className="relative w-full overflow-hidden bg-black">
+        <picture className="block w-full">
+          <source media="(max-width: 639px)" srcSet="/images/landing/tank-banner-fuentes-movil.jpg" />
+          <img
+            src="/images/landing/tank-banner-fuentes-proteina.jpg"
+            alt="TOP ONE TANK Mass Gainer Fuentes de Proteína"
+            className="w-full h-auto object-cover block"
+          />
+        </picture>
       </section>
 
       {/* ======================================================== */}
