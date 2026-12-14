@@ -6,6 +6,7 @@ import {
   MessageCircle, Printer, Download, MapPin, Phone, CreditCard, ChevronRight
 } from 'lucide-react';
 import { formatCOP } from '../../lib/currency';
+import { getCartItemImage } from '../../lib/productImages';
 
 interface ThankYouPageProps {
   order: CustomerOrder;
@@ -190,10 +191,10 @@ export const ThankYouPage: React.FC<ThankYouPageProps> = ({ order, onBackToStore
                   <div key={idx} className="py-3 flex items-center gap-4">
                     {/* Visual supplement canister thumbnail */}
                     <div className="w-16 h-20 rounded-xl bg-slate-50 border border-slate-200 p-1 flex items-center justify-center shrink-0 overflow-hidden shadow-xs relative">
-                      {item.product.customImageUrl && item.product.customImageUrl.trim() !== '' ? (
+                      {getCartItemImage(item) ? (
                         <img
-                          src={item.product.customImageUrl}
-                          alt={item.product.name}
+                          src={getCartItemImage(item)}
+                          alt={`${item.product.name} - ${item.bundle.name}`}
                           className="w-full h-full object-contain"
                         />
                       ) : (

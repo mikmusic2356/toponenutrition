@@ -11,6 +11,7 @@ import {
   BookOpen, Tag, FileText, Globe, Check
 } from 'lucide-react';
 import { formatCOP } from '../../lib/currency';
+import { getCartItemImage } from '../../lib/productImages';
 
 interface AdminDashboardProps {
   products: Product[];
@@ -1175,7 +1176,15 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
                   {selectedOrderDetails.items.map((item, i) => (
                     <div key={i} className="p-3.5 flex items-center gap-3.5">
                       <div className="w-14 h-16 rounded-lg bg-slate-50 border border-slate-200 p-1 flex items-center justify-center shrink-0 overflow-hidden">
-                        <SupplementVisual product={item.product} size="sm" className="scale-65" />
+                        {getCartItemImage(item) ? (
+                          <img
+                            src={getCartItemImage(item)}
+                            alt={`${item.product.name} - ${item.bundle.name}`}
+                            className="w-full h-full object-contain"
+                          />
+                        ) : (
+                          <SupplementVisual product={item.product} size="sm" className="scale-65" />
+                        )}
                       </div>
 
                       <div className="flex-1 min-w-0">
