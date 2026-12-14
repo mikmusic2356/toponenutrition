@@ -357,8 +357,12 @@ export default function App() {
         return;
       }
       if (hash.startsWith('/gracias') || hash.startsWith('gracias') || hash.startsWith('/pedido-confirmado')) {
-        const hashOrderId = hash.split('/')[2];
-        const foundOrder = orders.find((o) => o.id === hashOrderId) || orders[0] || completedOrder;
+        const parts = hash.split('/').filter(Boolean);
+        const hashOrderId = parts[parts.length - 1];
+        const foundOrder =
+          (completedOrder && completedOrder.id === hashOrderId ? completedOrder : null) ||
+          orders.find((o) => o.id === hashOrderId) ||
+          completedOrder;
         if (foundOrder) {
           setCompletedOrder(foundOrder);
         }
