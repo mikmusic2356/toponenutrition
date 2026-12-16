@@ -77,11 +77,6 @@ export const createSendingGuide = async (
     const destCity = (params.customerCity || 'BOGOTÁ D.C.').trim();
     const destDept = (params.customerDepartment || 'BOGOTÁ D.C.').trim();
 
-    const token = await getSkydropxAccessToken();
-    const authHeader = token
-      ? `Bearer ${token}`
-      : `Token token=${SKYDROPX_CLIENT_ID}`;
-
     const payload = {
       address_from: {
         province: 'BOGOTÁ D.C.',
@@ -123,11 +118,10 @@ export const createSendingGuide = async (
       cash_on_delivery: params.isCOD ? params.declaredValue : 0,
     };
 
-    const response = await fetch(`${SKYDROPX_API_BASE}/shipments`, {
+    const response = await fetch('/.netlify/functions/skydropx-create-shipment', {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
-        Authorization: authHeader,
       },
       body: JSON.stringify(payload),
     });
