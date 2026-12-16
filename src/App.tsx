@@ -25,7 +25,7 @@ import { PrivacyPolicyPage } from './components/legal/PrivacyPolicyPage';
 import { TermsOfServicePage } from './components/legal/TermsOfServicePage';
 import { DataDeletionPage } from './components/legal/DataDeletionPage';
 import { dbService } from './services/dbService';
-import { createSendingGuide } from './services/mipaqueteService';
+import { createSendingGuide } from './services/skydropxService';
 
 const STORAGE_KEY_PRODUCTS = 'topone_products_v2';
 const STORAGE_KEY_CART = 'topone_cart_v1';

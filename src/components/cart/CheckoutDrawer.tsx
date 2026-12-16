@@ -8,7 +8,7 @@ import {
 import { formatCOP } from '../../lib/currency';
 import { getCartItemImage } from '../../lib/productImages';
 import { openEpaycoCheckout } from '../../services/epaycoService';
-import { createSendingGuide, COLOMBIA_LOCATIONS, DEPARTMENTS_LIST } from '../../services/mipaqueteService';
+import { createSendingGuide, COLOMBIA_LOCATIONS, DEPARTMENTS_LIST } from '../../services/skydropxService';
 
 interface CheckoutDrawerProps {
   isOpen: boolean;
