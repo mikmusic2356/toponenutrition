@@ -1,10 +1,10 @@
 const SKYDROPX_CLIENT_ID = 'nD1DmD8_LD-DCP0N6JKopMWP7YbdYZQmsgDzL6gBlIc';
 const SKYDROPX_CLIENT_SECRET = 'Haf8FvZ_Bb4_w2NgwvJ0zbqrS6gxJrbZ0BaaPrJGHCY';
-const SKYDROPX_API_BASE = 'https://api.skydropx.com.co/api';
+const SKYDROPX_API_BASE = 'https://pro.skydropx.com.co/api/v1';
 
 async function getSkydropxAccessToken(): Promise<string | null> {
   try {
-    const res = await fetch(`${SKYDROPX_API_BASE}/v1/oauth/token`, {
+    const res = await fetch(`${SKYDROPX_API_BASE}/oauth/token`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({
