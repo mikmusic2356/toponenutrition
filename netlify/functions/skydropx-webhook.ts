@@ -1,16 +1,16 @@
-import { createClient } from '@libsql/client';
+import { createClient } from '@libsql/client/web';
 
 const mapSkydropxStatus = (rawStatus: string): 'en_preparacion' | 'enviado' | 'entregado' | 'cancelado' | null => {
   const s = (rawStatus || '').toLowerCase().trim();
   if (!s) return null;
 
-  if (['delivered', 'entregado', 'completed'].includes(s)) {
+  if (['delivered', 'delivered_to_branch', 'entregado', 'completed'].includes(s)) {
     return 'entregado';
   }
-  if (['cancelled', 'canceled', 'returned', 'exception', 'rejected', 'devuelto', 'cancelado', 'rechazado'].includes(s)) {
+  if (['cancelled', 'canceled', 'returned', 'in_return', 'exception', 'rejected', 'error', 'devuelto', 'cancelado', 'rechazado'].includes(s)) {
     return 'cancelado';
   }
-  if (['in_transit', 'picked_up', 'out_for_delivery', 'shipped', 'en_transito', 'recogido', 'on_the_way'].includes(s)) {
+  if (['in_transit', 'picked_up', 'last_mile', 'out_for_delivery', 'delivery_attempt', 'shipped', 'en_transito', 'recogido', 'on_the_way'].includes(s)) {
     return 'enviado';
   }
   if (['pending', 'created', 'label_created', 'en_preparacion'].includes(s)) {
